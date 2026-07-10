@@ -18,4 +18,10 @@ export class TeamsActivityResponse{
     static noContent(): TeamsActivityResponse{
         return new TeamsActivityResponse(204);
     }
+    toJSON(): {status: number; activity: Record<string, unknown> | undefined}{
+        return {
+            status: this._status,
+            activity: this._activity?.toJSON(),
+        };
+    }
 }
