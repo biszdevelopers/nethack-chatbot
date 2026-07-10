@@ -45,7 +45,9 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
         let buffer="";
         try{
             while(true){
-                const {done, value}=await reader.read();
+                const __destructured=await reader.read();
+                const done=__destructured.done;
+                const value=__destructured.value;
                 if(done){
                     break;
                 }

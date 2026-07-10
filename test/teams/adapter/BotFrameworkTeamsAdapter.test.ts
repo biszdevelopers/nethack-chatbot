@@ -32,7 +32,9 @@ function restoreFetchMock(): void{
     globalThis.fetch=originalFetch;
 }
 async function generateJwks(): Promise<{privateKey: CryptoKey; jwks: {keys: JWK[]}}>{
-    const {privateKey, publicKey}=await generateKeyPair("RS256");
+    const __destructured=await generateKeyPair("RS256");
+    const privateKey=__destructured.privateKey;
+    const publicKey=__destructured.publicKey;
     const jwk=await exportJWK(publicKey);
     jwk.kid="test-key-id";
     jwk.use="sig";
@@ -82,7 +84,9 @@ describe("BotFrameworkTeamsAdapter", function() {
         expect(await response.text()).toBe("Unauthorized: missing Bearer token");
     });
     it("returns 403 for invalid issuer", async function() {
-        const {privateKey, jwks}=await generateJwks();
+        const __destructured0=await generateJwks();
+        const privateKey=__destructured0.privateKey;
+        const jwks=__destructured0.jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: "https://invalid.com", aud: appId}, privateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);
@@ -91,7 +95,9 @@ describe("BotFrameworkTeamsAdapter", function() {
         restoreFetchMock();
     });
     it("returns 403 for invalid audience", async function() {
-        const {privateKey, jwks}=await generateJwks();
+        const __destructured1=await generateJwks();
+        const privateKey=__destructured1.privateKey;
+        const jwks=__destructured1.jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: botFrameworkIssuer, aud: "other-app-id"}, privateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);
@@ -100,8 +106,10 @@ describe("BotFrameworkTeamsAdapter", function() {
         restoreFetchMock();
     });
     it("returns 401 for invalid token signature", async function() {
-        const {jwks}=await generateJwks();
-        const {privateKey: otherPrivateKey}=await generateJwks();
+        const __destructured2=await generateJwks();
+        const jwks=__destructured2.jwks;
+        const __destructured3=await generateJwks();
+        const otherPrivateKey=__destructured3.privateKey;
         await setupFetchMock(jwks);
         const token=await createToken({iss: botFrameworkIssuer, aud: appId}, otherPrivateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);
@@ -110,7 +118,9 @@ describe("BotFrameworkTeamsAdapter", function() {
         restoreFetchMock();
     });
     it("returns 400 for invalid JSON body", async function() {
-        const {privateKey, jwks}=await generateJwks();
+        const __destructured4=await generateJwks();
+        const privateKey=__destructured4.privateKey;
+        const jwks=__destructured4.jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: botFrameworkIssuer, aud: appId}, privateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);
@@ -124,7 +134,9 @@ describe("BotFrameworkTeamsAdapter", function() {
         restoreFetchMock();
     });
     it("returns 400 for invalid activity", async function() {
-        const {privateKey, jwks}=await generateJwks();
+        const __destructured5=await generateJwks();
+        const privateKey=__destructured5.privateKey;
+        const jwks=__destructured5.jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: botFrameworkIssuer, aud: appId}, privateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);
@@ -133,7 +145,9 @@ describe("BotFrameworkTeamsAdapter", function() {
         restoreFetchMock();
     });
     it("dispatches valid activity and returns handler response", async function() {
-        const {privateKey, jwks}=await generateJwks();
+        const __destructured6=await generateJwks();
+        const privateKey=__destructured6.privateKey;
+        const jwks=__destructured6.jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: botFrameworkIssuer, aud: appId}, privateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);
@@ -143,7 +157,9 @@ describe("BotFrameworkTeamsAdapter", function() {
         restoreFetchMock();
     });
     it("accepts issuer with trailing slash", async function() {
-        const {privateKey, jwks}=await generateJwks();
+        const __destructured7=await generateJwks();
+        const privateKey=__destructured7.privateKey;
+        const jwks=__destructured7.jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: `${botFrameworkIssuer}/`, aud: appId}, privateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);

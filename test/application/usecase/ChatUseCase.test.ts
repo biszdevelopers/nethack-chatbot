@@ -13,8 +13,10 @@ class InMemoryPromptRepository implements PromptRepository{
     private readonly _prompts: Map<PromptType, string>;
     constructor(prompts: Record<string, string>){
         this._prompts=new Map();
-        for(const [key, value] of Object.entries(prompts)){
-            this._prompts.set(createPromptType(key), value);
+        for(const __element of Object.entries(prompts)){
+                        const key=__element[0];
+            const value=__element[1];
+this._prompts.set(createPromptType(key), value);
         }
     }
     findByType(type: PromptType): string{
