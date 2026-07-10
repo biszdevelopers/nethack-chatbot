@@ -1,6 +1,11 @@
-import {MiddlewareHandler} from 'hono';
+import {MiddlewareHandler, ContextVariableMap} from 'hono';
 import {ZodSchema} from 'zod';
 import {ValidationException} from '../../domain/exception/ValidationException.js';
+declare module 'hono'{
+    interface ContextVariableMap{
+        validatedBody: unknown;
+    }
+}
 export class ZodValidationMiddleware{
     createMiddleware<T>(schema: ZodSchema<T>): MiddlewareHandler{
         return async (c, next)=>{
