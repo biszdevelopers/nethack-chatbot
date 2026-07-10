@@ -1,5 +1,6 @@
 import {ChatUseCase} from "../application/usecase/ChatUseCase.js";
 import {ChatRequestDto} from "../application/dto/ChatRequestDto.js";
+import {ChatMessage} from "../domain/model/ChatMessage.js";
 import {createPromptType} from "../domain/model/PromptType.js";
 import {ValidationException} from "../domain/exception/ValidationException.js";
 export class NethackChatbot{
@@ -17,6 +18,9 @@ export class NethackChatbot{
         this._validateRequest(request);
         const dto=new ChatRequestDto(request);
         return this._chatUseCase.processMessageStream(dto, createPromptType(promptType));
+    }
+    async chatDirect(messages: readonly ChatMessage[]): Promise<string>{
+        return this._chatUseCase.completeDirect(messages);
     }
     listPrompts(): readonly string[]{
         return this._chatUseCase.listPromptTypes().promptTypes;
