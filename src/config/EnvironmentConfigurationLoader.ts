@@ -10,7 +10,13 @@ export class EnvironmentConfigurationLoader{
                 baseUrl: (processEnv.OPENAI_URL!==undefined&&processEnv.OPENAI_URL!==null?processEnv.OPENAI_URL:"https://api.deepseek.com"),
             }),
             rateLimitConfiguration: RateLimitConfiguration.fromEnvironment(processEnv),
-            apiToken: (processEnv.CHAT_API_TOKEN!==undefined&&processEnv.CHAT_API_TOKEN!==null?processEnv.CHAT_API_TOKEN:""),
+            apiTokens: EnvironmentConfigurationLoader.parseTokens(processEnv.CHAT_API_TOKEN),
         });
+    }
+    static parseTokens(value: string | undefined): readonly string[]{
+        if(value===undefined||value===null||value.trim()===""){
+            return [];
+        }
+        return value.split(",").map(function(t){return t.trim();}).filter(function(t){return t.length>0;});
     }
 }
