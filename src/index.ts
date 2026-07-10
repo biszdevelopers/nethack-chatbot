@@ -12,6 +12,8 @@ export type {PromptType} from "./domain/model/PromptType.js";
 export type {ChatModelClient} from "./domain/port/ChatModelClient.js";
 export type {PromptRepository} from "./domain/port/PromptRepository.js";
 export type {RateLimiter} from "./domain/port/RateLimiter.js";
+export type {ConversationRepository} from "./domain/port/ConversationRepository.js";
+export {InMemoryConversationRepository} from "./infrastructure/persistence/InMemoryConversationRepository.js";
 export {ChatbotException} from "./domain/exception/ChatbotException.js";
 export {PromptNotFoundException} from "./domain/exception/PromptNotFoundException.js";
 export {RateLimitExceededException} from "./domain/exception/RateLimitExceededException.js";
