@@ -96,7 +96,7 @@ const repo=new InMemoryConversationRepository(50); // keep up to 50 messages
 Implement `ConversationRepository` to persist in Redis, PostgreSQL, SQLite, or any other backend:
 
 ```typescript
-import {ConversationRepository, ChatMessage} from "nethack-chatbot";
+import {ConversationRepository, ChatMessage} from "../dist/index.mjs";
 
 class RedisConversationRepository implements ConversationRepository{
     append(userId: string, message: ChatMessage): void{
