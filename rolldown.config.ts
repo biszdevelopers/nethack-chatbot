@@ -1,21 +1,22 @@
 import {defineConfig} from "rolldown";
-import {dts} from "rolldown-plugin-dts";
+const external=["hono", "zod", "fs/promises", "path"];
 export default defineConfig([
     {
         input: "src/index.ts",
-        external: ["hono", "zod"],
+        external,
         output: {
-            file: "dist/index.mjs",
+            dir: "dist",
+            entryFileNames: "index.mjs",
             format: "esm"
         },
-        plugins: [dts()]
     },
     {
         input: "src/index.ts",
-        external: ["hono", "zod"],
+        external,
         output: {
-            file: "dist/index.cjs",
+            dir: "dist",
+            entryFileNames: "index.cjs",
             format: "cjs"
-        }
+        },
     }
 ]);

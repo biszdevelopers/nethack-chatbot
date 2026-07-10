@@ -6,7 +6,7 @@
     "types": "dist/index.d.ts",
     "scripts": {
         "dev": "bun run --watch src/server.ts",
-        "build": "rolldown -c",
+        "build": "rolldown -c && tsc --emitDeclarationOnly",
         "test": "vitest run",
         "typecheck": "tsc --noEmit",
         "lint": "eslint src test"
