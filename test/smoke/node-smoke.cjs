@@ -1,5 +1,5 @@
-const {NethackChatbotBuilder, HonoChatServer}=require('../../dist/index.cjs');
-if(typeof NethackChatbotBuilder==='undefined' || typeof HonoChatServer==='undefined'){
-    throw new Error('Expected exports not found in dist/index.cjs');
+const NethackChatbotModule=require("../../dist/index.cjs");
+if(typeof NethackChatbotModule.NethackChatbotBuilder==="undefined" || typeof NethackChatbotModule.HonoChatServer==="undefined"){
+    throw new Error("Expected exports not found in dist/index.cjs");
 }
-console.log('Node.js CJS smoke test passed');
+console.log("Node.js CJS smoke test passed");
