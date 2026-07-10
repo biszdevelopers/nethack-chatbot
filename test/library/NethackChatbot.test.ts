@@ -31,7 +31,8 @@ this._prompts.set(createPromptType(key), value);
 class FixedReplyChatModelClient implements ChatModelClient{
     private readonly _reply: string;
     private readonly _streamTokens: readonly string[];
-    constructor(reply: string, streamTokens: readonly string[]=[]){
+    constructor(reply: string, streamTokens: readonly string[]){
+                if(streamTokens===undefined){streamTokens=[];}
         this._reply=reply;
         this._streamTokens=streamTokens;
     }
