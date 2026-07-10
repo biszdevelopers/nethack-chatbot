@@ -7,8 +7,8 @@ The server exposes two Teams-compatible endpoints when a `TeamsActivityHandler` 
 ## Configuration
 
 ```typescript
-import {NethackChatbotTeamsActivityHandler} from "nethack-chatbot";
-import {HonoChatServer} from "nethack-chatbot";
+import {NethackChatbotTeamsActivityHandler} from "../dist/index.mjs";
+import {HonoChatServer} from "../dist/index.mjs";
 
 const teamsHandler=new NethackChatbotTeamsActivityHandler(chatUseCase, "casual");
 
