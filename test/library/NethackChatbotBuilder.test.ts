@@ -11,8 +11,8 @@ async function createTemporaryPromptDirectory(promptName: string): Promise<strin
     await writeFile(join(directoryPath, `${promptName}.md`), "You are a NetHack assistant.");
     return directoryPath;
 }
-describe("NethackChatbotBuilder", ()=>{
-    it("builds a chatbot that lists loaded prompts", async ()=>{
+describe("NethackChatbotBuilder", function() {
+    it("builds a chatbot that lists loaded prompts", async function() {
         const directoryPath=await createTemporaryPromptDirectory("nethack");
         try{
             const chatbot=await NethackChatbotBuilder.create()
@@ -24,10 +24,10 @@ describe("NethackChatbotBuilder", ()=>{
             await rm(directoryPath, {recursive: true, force: true});
         }
     });
-    it("builds a chatbot that chats through the configured AI client", async ()=>{
+    it("builds a chatbot that chats through the configured AI client", async function() {
         const directoryPath=await createTemporaryPromptDirectory("nethack");
         const originalFetch=globalThis.fetch;
-        globalThis.fetch=vi.fn(async()=>new Response(JSON.stringify({choices: [{message: {content: "Built reply"}}]}), {status: 200, headers: {"Content-Type": "application/json"}}));
+        globalThis.fetch=vi.fn(async function() { return new Response(JSON.stringify({choices: [{message: {content: "Built reply"}}]}), {status: 200, headers: {"Content-Type": "application/json"}}); });
         try{
             const chatbot=await NethackChatbotBuilder.create()
                 .withPromptsDirectory(directoryPath)
@@ -42,7 +42,7 @@ describe("NethackChatbotBuilder", ()=>{
             await rm(directoryPath, {recursive: true, force: true});
         }
     });
-    it("applies the configured rate limit", async ()=>{
+    it("applies the configured rate limit", async function() {
         const directoryPath=await createTemporaryPromptDirectory("nethack");
         try{
             const chatbot=await NethackChatbotBuilder.create()
@@ -56,7 +56,7 @@ describe("NethackChatbotBuilder", ()=>{
             await rm(directoryPath, {recursive: true, force: true});
         }
     });
-    it("accepts an API token without affecting the built chatbot", async ()=>{
+    it("accepts an API token without affecting the built chatbot", async function() {
         const directoryPath=await createTemporaryPromptDirectory("nethack");
         try{
             const chatbot=await NethackChatbotBuilder.create()

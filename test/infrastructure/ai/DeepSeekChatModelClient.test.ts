@@ -2,18 +2,18 @@ import {describe, expect, it, vi, beforeEach, afterEach} from "vitest";
 import {DeepSeekChatModelClient} from "../../../src/infrastructure/ai/DeepSeekChatModelClient.js";
 import {ChatMessage} from "../../../src/domain/model/ChatMessage.js";
 import {ChatRoleValues} from "../../../src/domain/model/ChatRole.js";
-describe("DeepSeekChatModelClient", ()=>{
+describe("DeepSeekChatModelClient", function() {
     let fetchMock: ReturnType<typeof vi.fn>;
     let originalFetch: typeof fetch;
-    beforeEach(()=>{
+    beforeEach(function() {
         fetchMock=vi.fn();
         originalFetch=globalThis.fetch;
         globalThis.fetch=fetchMock as unknown as typeof fetch;
     });
-    afterEach(()=>{
+    afterEach(function() {
         globalThis.fetch=originalFetch;
     });
-    it("createDefault configures DeepSeek endpoint", async ()=>{
+    it("createDefault configures DeepSeek endpoint", async function() {
         fetchMock.mockResolvedValue({
             json: vi.fn().mockResolvedValue({choices: [{message: {content: "OK"}}]}),
         });
@@ -25,7 +25,7 @@ describe("DeepSeekChatModelClient", ()=>{
             body: expect.stringContaining("\"model\":\"deepseek-v4-flash\""),
         }));
     });
-    it("uses default configuration when none provided", async ()=>{
+    it("uses default configuration when none provided", async function() {
         fetchMock.mockResolvedValue({
             json: vi.fn().mockResolvedValue({choices: [{message: {content: "Default"}}]}),
         });

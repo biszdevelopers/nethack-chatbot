@@ -51,14 +51,14 @@ function createMessageActivity(text: string): TeamsActivity{
         recipient: new TeamsChannelAccount({id: "bot-1", name: "NetHack Bot"}),
     });
 }
-describe("NethackChatbotTeamsActivityHandler", ()=>{
-    it("returns noContent when message text is missing", async ()=>{
+describe("NethackChatbotTeamsActivityHandler", function() {
+    it("returns noContent when message text is missing", async function() {
         const handler=new NethackChatbotTeamsActivityHandler(createChatUseCase("reply"), "nethack");
         const response=await handler.onMessage(new TeamsActivity({type: "message"}));
         expect(response.status).toBe(204);
         expect(response.activity).toBeUndefined();
     });
-    it("replies with chatbot response for message activities", async ()=>{
+    it("replies with chatbot response for message activities", async function() {
         const handler=new NethackChatbotTeamsActivityHandler(createChatUseCase("Greetings, adventurer!"), "nethack");
         const response=await handler.onMessage(createMessageActivity("hello"));
         expect(response.status).toBe(200);
@@ -67,7 +67,7 @@ describe("NethackChatbotTeamsActivityHandler", ()=>{
         expect(response.activity?.from?.id).toBe("bot-1");
         expect(response.activity?.recipient?.id).toBe("user-1");
     });
-    it("uses fallback user id when from is missing", async ()=>{
+    it("uses fallback user id when from is missing", async function() {
         const handler=new NethackChatbotTeamsActivityHandler(createChatUseCase("Hello!"), "nethack");
         const response=await handler.onMessage(new TeamsActivity({type: "message", text: "hi"}));
         expect(response.status).toBe(200);

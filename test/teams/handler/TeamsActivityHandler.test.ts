@@ -32,38 +32,38 @@ class RecordingTeamsActivityHandler extends TeamsActivityHandler{
 function createActivity(type: string): TeamsActivity{
     return new TeamsActivity({type, text: type});
 }
-describe("TeamsActivityHandler", ()=>{
-    it("dispatches message activities to onMessage", async ()=>{
+describe("TeamsActivityHandler", function() {
+    it("dispatches message activities to onMessage", async function() {
         const handler=new RecordingTeamsActivityHandler();
         const response=await handler.dispatch(createActivity(TeamsActivityTypes.message));
         expect(response.status).toBe(200);
         expect(handler.handled).toEqual(["message:message"]);
     });
-    it("dispatches invoke activities to onInvoke", async ()=>{
+    it("dispatches invoke activities to onInvoke", async function() {
         const handler=new RecordingTeamsActivityHandler();
         const response=await handler.dispatch(createActivity(TeamsActivityTypes.invoke));
         expect(response.status).toBe(204);
         expect(handler.handled).toEqual(["invoke:invoke"]);
     });
-    it("dispatches conversationUpdate activities to onConversationUpdate", async ()=>{
+    it("dispatches conversationUpdate activities to onConversationUpdate", async function() {
         const handler=new RecordingTeamsActivityHandler();
         const response=await handler.dispatch(createActivity(TeamsActivityTypes.conversationUpdate));
         expect(response.status).toBe(204);
         expect(handler.handled).toEqual(["conversationUpdate:conversationUpdate"]);
     });
-    it("dispatches typing activities to onTyping", async ()=>{
+    it("dispatches typing activities to onTyping", async function() {
         const handler=new RecordingTeamsActivityHandler();
         const response=await handler.dispatch(createActivity(TeamsActivityTypes.typing));
         expect(response.status).toBe(204);
         expect(handler.handled).toEqual(["typing:typing"]);
     });
-    it("returns noContent for unknown activity types", async ()=>{
+    it("returns noContent for unknown activity types", async function() {
         const handler=new RecordingTeamsActivityHandler();
         const response=await handler.dispatch(createActivity("unknown"));
         expect(response.status).toBe(204);
         expect(handler.handled).toEqual([]);
     });
-    it("default handlers return noContent", ()=>{
+    it("default handlers return noContent", function() {
         const handler=new RecordingTeamsActivityHandler();
         const activity=createActivity(TeamsActivityTypes.message);
         expect(handler.onInvoke(activity).status).toBe(204);

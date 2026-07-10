@@ -8,7 +8,7 @@ declare module "hono"{
 }
 export class ZodValidationMiddleware{
     createMiddleware<T>(schema: ZodSchema<T>): MiddlewareHandler{
-        return async (c, next)=>{
+        return async function(c, next) {
             let body: unknown;
             try{
                 body=await c.req.json();

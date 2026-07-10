@@ -7,7 +7,7 @@ import {createPromptType} from "../../domain/model/PromptType.js";
 export class ChatRouteController{
     registerRoutes(app: Hono, chatUseCase: ChatUseCase): void{
         const validationMiddleware=new ZodValidationMiddleware();
-        app.post("/api/chat/:promptType", validationMiddleware.createMiddleware(chatRequestSchema), async (c)=>{
+        app.post("/api/chat/:promptType", validationMiddleware.createMiddleware(chatRequestSchema), async function(c) {
             const validatedBody=c.get("validatedBody") as ChatRequestSchemaType;
             const promptType=createPromptType(c.req.param("promptType"));
             const requestDto=new ChatRequestDto(validatedBody);

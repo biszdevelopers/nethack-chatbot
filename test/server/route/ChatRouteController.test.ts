@@ -52,19 +52,19 @@ function createChatRequest(body: Record<string, string>, token?: string): Reques
         body: JSON.stringify(body),
     });
 }
-describe("ChatRouteController", ()=>{
-    it("returns a reply for a valid chat request", async ()=>{
+describe("ChatRouteController", function() {
+    it("returns a reply for a valid chat request", async function() {
         const server=createServer();
         const response=await server.fetch(createChatRequest({userId: "user-1", message: "hello"}, "test-token"));
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual({reply: "Greetings, adventurer!"});
     });
-    it("rejects requests without an API token", async ()=>{
+    it("rejects requests without an API token", async function() {
         const server=createServer();
         const response=await server.fetch(createChatRequest({userId: "user-1", message: "hello"}));
         expect(response.status).toBe(401);
     });
-    it("rejects requests with an invalid body", async ()=>{
+    it("rejects requests with an invalid body", async function() {
         const server=createServer();
         const response=await server.fetch(createChatRequest({userId: "", message: ""}, "test-token"));
         expect(response.status).toBe(400);

@@ -5,8 +5,8 @@ import {tmpdir} from "os";
 import {FileSystemPromptRepository} from "../../../src/infrastructure/persistence/FileSystemPromptRepository.js";
 import {createPromptType} from "../../../src/domain/model/PromptType.js";
 import {PromptNotFoundException} from "../../../src/domain/exception/PromptNotFoundException.js";
-describe("FileSystemPromptRepository", ()=>{
-    it("loads prompts from .md files and returns them by type", async ()=>{
+describe("FileSystemPromptRepository", function() {
+    it("loads prompts from .md files and returns them by type", async function() {
         const directoryPath=await mkdtemp(join(tmpdir(), "prompts-"));
         await writeFile(join(directoryPath, "nethack.md"), "  Nethack prompt  ");
         await writeFile(join(directoryPath, "spoilers.md"), "Spoiler prompt");
@@ -16,13 +16,13 @@ describe("FileSystemPromptRepository", ()=>{
         expect(repository.findAllTypes()).toEqual([createPromptType("nethack"), createPromptType("spoilers")]);
         await rm(directoryPath, {recursive: true, force: true});
     });
-    it("throws PromptNotFoundException for missing prompt", async ()=>{
+    it("throws PromptNotFoundException for missing prompt", async function() {
         const directoryPath=await mkdtemp(join(tmpdir(), "prompts-"));
         const repository=await FileSystemPromptRepository.loadFromDirectory(directoryPath);
-        expect(()=>repository.findByType(createPromptType("missing"))).toThrow(PromptNotFoundException);
+        expect(function() { return repository.findByType(createPromptType("missing")); }).toThrow(PromptNotFoundException);
         await rm(directoryPath, {recursive: true, force: true});
     });
-    it("ignores non-markdown files", async ()=>{
+    it("ignores non-markdown files", async function() {
         const directoryPath=await mkdtemp(join(tmpdir(), "prompts-"));
         await writeFile(join(directoryPath, "readme.txt"), "ignored");
         await writeFile(join(directoryPath, "valid.md"), "valid");

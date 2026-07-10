@@ -10,11 +10,11 @@ const testSchema=z.object({
 function createTestApp(): Hono{
     const app=new Hono();
     const middleware=new ZodValidationMiddleware();
-    app.post("/test", middleware.createMiddleware(testSchema), (c)=>{
+    app.post("/test", middleware.createMiddleware(testSchema), function(c) {
         const body=c.get("validatedBody");
         return c.json(body);
     });
-    app.onError((err, c)=>{
+    app.onError(function(err, c) {
         if(err instanceof ValidationException){
             return c.json({message: err.message}, 400);
         }
@@ -22,8 +22,8 @@ function createTestApp(): Hono{
     });
     return app;
 }
-describe("ZodValidationMiddleware", ()=>{
-    it("sets validatedBody and continues for valid input", async ()=>{
+describe("ZodValidationMiddleware", function() {
+    it("sets validatedBody and continues for valid input", async function() {
         const app=createTestApp();
         const response=await app.request("/test", {
             method: "POST",
@@ -33,7 +33,7 @@ describe("ZodValidationMiddleware", ()=>{
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual({userId: "user-1", message: "hello"});
     });
-    it("throws ValidationException with the first Zod error message for invalid input", async ()=>{
+    it("throws ValidationException with the first Zod error message for invalid input", async function() {
         const app=createTestApp();
         const response=await app.request("/test", {
             method: "POST",
@@ -44,7 +44,7 @@ describe("ZodValidationMiddleware", ()=>{
         const json=await response.json();
         expect(json.message).toBe("userId is required");
     });
-    it("throws ValidationException for malformed JSON", async ()=>{
+    it("throws ValidationException for malformed JSON", async function() {
         const app=createTestApp();
         const response=await app.request("/test", {
             method: "POST",

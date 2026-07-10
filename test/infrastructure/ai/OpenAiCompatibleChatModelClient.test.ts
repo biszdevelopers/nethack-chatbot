@@ -3,18 +3,18 @@ import {OpenAiCompatibleChatModelClient} from "../../../src/infrastructure/ai/Op
 import {AiConfiguration} from "../../../src/config/AiConfiguration.js";
 import {ChatMessage} from "../../../src/domain/model/ChatMessage.js";
 import {ChatRoleValues} from "../../../src/domain/model/ChatRole.js";
-describe("OpenAiCompatibleChatModelClient", ()=>{
+describe("OpenAiCompatibleChatModelClient", function() {
     let fetchMock: ReturnType<typeof vi.fn>;
     let originalFetch: typeof fetch;
-    beforeEach(()=>{
+    beforeEach(function() {
         fetchMock=vi.fn();
         originalFetch=globalThis.fetch;
         globalThis.fetch=fetchMock as unknown as typeof fetch;
     });
-    afterEach(()=>{
+    afterEach(function() {
         globalThis.fetch=originalFetch;
     });
-    it("returns completion content", async ()=>{
+    it("returns completion content", async function() {
         fetchMock.mockResolvedValue({
             json: vi.fn().mockResolvedValue({
                 choices: [{message: {content: "Hello"}}],
@@ -32,7 +32,7 @@ describe("OpenAiCompatibleChatModelClient", ()=>{
             body: expect.stringContaining("\"model\":\"model\""),
         }));
     });
-    it("returns fallback when no choice", async ()=>{
+    it("returns fallback when no choice", async function() {
         fetchMock.mockResolvedValue({
             json: vi.fn().mockResolvedValue({choices: []}),
         });
@@ -40,7 +40,7 @@ describe("OpenAiCompatibleChatModelClient", ()=>{
         const result=await client.complete([new ChatMessage(ChatRoleValues.user, "Hi")]);
         expect(result).toBe("Sorry, I couldn't generate a response.");
     });
-    it("streams tokens", async ()=>{
+    it("streams tokens", async function() {
         const chunks=[
             "data: {\"choices\":[{\"delta\":{\"content\":\"Hello\"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" ",
             "world\"}}]}\n\ndata: [DONE]\n\n",

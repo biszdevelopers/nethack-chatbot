@@ -56,16 +56,16 @@ function createServer(teamsConfiguration?: TeamsServerConfiguration): HonoChatSe
     return new HonoChatServer(chatUseCase, "test-token", teamsHandler, teamsConfiguration);
 }
 let originalFetch: typeof fetch;
-describe("TeamsRouteController", ()=>{
-    beforeEach(()=>{
+describe("TeamsRouteController", function() {
+    beforeEach(function() {
         originalFetch=globalThis.fetch;
     });
-    afterEach(()=>{
+    afterEach(function() {
         globalThis.fetch=originalFetch;
     });
-    it("webhook route dispatches activity without API token", async ()=>{
+    it("webhook route dispatches activity without API token", async function() {
         const server=createServer({replyWebhookUrl: "https://example.com/webhook"});
-        globalThis.fetch=async (): Promise<Response>=>{
+        globalThis.fetch=async function():Promise<Response> {
             return new Response(null, {status: 200});
         };
         const response=await server.fetch(new Request("http://localhost/api/teams/webhook", {
@@ -76,7 +76,7 @@ describe("TeamsRouteController", ()=>{
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual({status: 200, activity: {type: "message", text: "echo:hello"}});
     });
-    it("botframework route requires appId configuration", async ()=>{
+    it("botframework route requires appId configuration", async function() {
         const server=createServer({});
         const response=await server.fetch(new Request("http://localhost/api/teams/botframework", {
             method: "POST",
@@ -85,12 +85,12 @@ describe("TeamsRouteController", ()=>{
         }));
         expect(response.status).toBe(500);
     });
-    it("existing chat routes still require API token when Teams is configured", async ()=>{
+    it("existing chat routes still require API token when Teams is configured", async function() {
         const server=createServer({replyWebhookUrl: "https://example.com/webhook"});
         const response=await server.fetch(new Request("http://localhost/api/prompts"));
         expect(response.status).toBe(401);
     });
-    it("webhook route does not exist when Teams handler is not configured", async ()=>{
+    it("webhook route does not exist when Teams handler is not configured", async function() {
         const chatUseCase=createChatUseCase("Greetings, adventurer!");
         const server=new HonoChatServer(chatUseCase, "test-token");
         const response=await server.fetch(new Request("http://localhost/api/teams/webhook", {

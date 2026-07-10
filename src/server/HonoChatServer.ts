@@ -29,7 +29,7 @@ export class HonoChatServer{
         return this._app.fetch(request);
     }
     private registerTeamsRoutes(teamsHandler: TeamsActivityHandler, teamsConfiguration: TeamsServerConfiguration): void{
-        this._app.post("/api/teams/botframework", async (c)=>{
+        this._app.post("/api/teams/botframework", async function(c) {
             const appId=teamsConfiguration.appId;
             if(appId===undefined){
                 return c.json({error: "Teams Bot Framework appId is not configured"}, 500);
@@ -37,7 +37,7 @@ export class HonoChatServer{
             const adapter=new BotFrameworkTeamsAdapter(teamsHandler, appId);
             return adapter.processActivity(c.req.raw);
         });
-        this._app.post("/api/teams/webhook", async (c)=>{
+        this._app.post("/api/teams/webhook", async function(c) {
             const adapter=new IncomingWebhookTeamsAdapter(teamsHandler, teamsConfiguration.replyWebhookUrl);
             const response=await adapter.handleWebhook(await c.req.json());
             return new Response(JSON.stringify(response), {

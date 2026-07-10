@@ -73,7 +73,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
     private buildRequestBody(messages: readonly ChatMessage[], stream: boolean): OpenAiChatCompletionRequest{
         return {
             model: this._configuration.model,
-            messages: messages.map(message=>message.toOpenAiMessage()),
+            messages: messages.map(function(message) { return message.toOpenAiMessage(); }),
             temperature: 0.7,
             stream,
             thinking: {type: "disabled"},

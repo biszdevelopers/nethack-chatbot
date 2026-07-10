@@ -62,8 +62,8 @@ class CountingRateLimiter implements RateLimiter{
         return this._consumedUserIds;
     }
 }
-describe("NethackChatbot", ()=>{
-    it("returns a reply from chat", async ()=>{
+describe("NethackChatbot", function() {
+    it("returns a reply from chat", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("Hello, adventurer!");
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -73,7 +73,7 @@ describe("NethackChatbot", ()=>{
         expect(response.reply).toBe("Hello, adventurer!");
         expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it("throws ValidationException when userId is empty", async ()=>{
+    it("throws ValidationException when userId is empty", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -81,7 +81,7 @@ describe("NethackChatbot", ()=>{
         const chatbot=new NethackChatbot(chatUseCase);
         await expect(chatbot.chat({userId: "", message: "hi"}, "nethack")).rejects.toThrow(ValidationException);
     });
-    it("throws ValidationException when message is empty", async ()=>{
+    it("throws ValidationException when message is empty", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -89,7 +89,7 @@ describe("NethackChatbot", ()=>{
         const chatbot=new NethackChatbot(chatUseCase);
         await expect(chatbot.chat({userId: "user-1", message: ""}, "nethack")).rejects.toThrow(ValidationException);
     });
-    it("throws ValidationException when fields contain only whitespace", async ()=>{
+    it("throws ValidationException when fields contain only whitespace", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -98,7 +98,7 @@ describe("NethackChatbot", ()=>{
         await expect(chatbot.chat({userId: "   ", message: "hi"}, "nethack")).rejects.toThrow(ValidationException);
         await expect(chatbot.chat({userId: "user-1", message: "   "}, "nethack")).rejects.toThrow(ValidationException);
     });
-    it("streams tokens from chatStream", async ()=>{
+    it("streams tokens from chatStream", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("", ["Hello", ", ", "world"]);
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -111,15 +111,15 @@ describe("NethackChatbot", ()=>{
         expect(tokens).toEqual(["Hello", ", ", "world"]);
         expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it("throws ValidationException when chatStream request is invalid", ()=>{
+    it("throws ValidationException when chatStream request is invalid", function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("", ["token"]);
         const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
-        expect(()=>chatbot.chatStream({userId: "", message: "hi"}, "nethack")).toThrow(ValidationException);
+        expect(function() { return chatbot.chatStream({userId: "", message: "hi"}, "nethack"); }).toThrow(ValidationException);
     });
-    it("lists all prompt types", ()=>{
+    it("lists all prompt types", function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "NetHack prompt", spoilers: "Spoiler prompt"});
         const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter([]);

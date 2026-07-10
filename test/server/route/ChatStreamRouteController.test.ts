@@ -54,8 +54,8 @@ function createStreamRequest(body: Record<string, string>, token?: string): Requ
         body: JSON.stringify(body),
     });
 }
-describe("ChatStreamRouteController", ()=>{
-    it("streams tokens as SSE events for a valid request", async ()=>{
+describe("ChatStreamRouteController", function() {
+    it("streams tokens as SSE events for a valid request", async function() {
         const server=createServer(["Hello", ", ", "world"]);
         const response=await server.fetch(createStreamRequest({userId: "user-1", message: "hi"}, "test-token"));
         expect(response.status).toBe(200);
@@ -66,12 +66,12 @@ describe("ChatStreamRouteController", ()=>{
         expect(body).toContain("data: , ");
         expect(body).toContain("data: world");
     });
-    it("rejects requests without an API token", async ()=>{
+    it("rejects requests without an API token", async function() {
         const server=createServer(["token"]);
         const response=await server.fetch(createStreamRequest({userId: "user-1", message: "hi"}));
         expect(response.status).toBe(401);
     });
-    it("rejects requests with an invalid body", async ()=>{
+    it("rejects requests with an invalid body", async function() {
         const server=createServer(["token"]);
         const response=await server.fetch(createStreamRequest({userId: "", message: ""}, "test-token"));
         expect(response.status).toBe(400);

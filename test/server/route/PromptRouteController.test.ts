@@ -39,8 +39,8 @@ function createServer(): HonoChatServer{
     const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
     return new HonoChatServer(chatUseCase, "test-token");
 }
-describe("PromptRouteController", ()=>{
-    it("returns prompt types for authorized requests", async ()=>{
+describe("PromptRouteController", function() {
+    it("returns prompt types for authorized requests", async function() {
         const server=createServer();
         const response=await server.fetch(new Request("http://localhost/api/prompts", {
             headers: {"X-API-Token": "test-token"},
@@ -48,7 +48,7 @@ describe("PromptRouteController", ()=>{
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual(["casual", "formal"]);
     });
-    it("rejects unauthorized requests", async ()=>{
+    it("rejects unauthorized requests", async function() {
         const server=createServer();
         const response=await server.fetch(new Request("http://localhost/api/prompts"));
         expect(response.status).toBe(401);

@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 import {EnvironmentConfigurationLoader} from "../../src/config/EnvironmentConfigurationLoader.js";
-describe("EnvironmentConfigurationLoader", ()=>{
-    it("loads default values when environment is empty", ()=>{
+describe("EnvironmentConfigurationLoader", function() {
+    it("loads default values when environment is empty", function() {
         const configuration=EnvironmentConfigurationLoader.load({});
         expect(configuration.aiConfiguration.apiKey).toBe("");
         expect(configuration.aiConfiguration.model).toBe("deepseek-v4-flash");
@@ -11,7 +11,7 @@ describe("EnvironmentConfigurationLoader", ()=>{
         expect(configuration.rateLimitConfiguration.refillSeconds).toBe(60);
         expect(configuration.apiToken).toBe("");
     });
-    it("loads values from environment", ()=>{
+    it("loads values from environment", function() {
         const configuration=EnvironmentConfigurationLoader.load({
             OPENAI_API_KEY: "key",
             OPENAI_MODEL: "model",
@@ -29,7 +29,7 @@ describe("EnvironmentConfigurationLoader", ()=>{
         expect(configuration.rateLimitConfiguration.refillSeconds).toBe(30);
         expect(configuration.apiToken).toBe("token");
     });
-    it("falls back to defaults for invalid numeric values", ()=>{
+    it("falls back to defaults for invalid numeric values", function() {
         const configuration=EnvironmentConfigurationLoader.load({
             RATE_LIMIT_CAPACITY: "not-a-number",
         });

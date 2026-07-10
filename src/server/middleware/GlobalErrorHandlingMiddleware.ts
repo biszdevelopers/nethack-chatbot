@@ -1,8 +1,8 @@
-import {ErrorHandler} from "hono";
+import {Context, ErrorHandler} from "hono";
 import {ChatbotException} from "../../domain/exception/ChatbotException.js";
 export class GlobalErrorHandlingMiddleware{
     createMiddleware(): ErrorHandler{
-        return (err, _c)=>{
+        return (function(this: GlobalErrorHandlingMiddleware, err: Error, _c: Context) {
             const status=this.resolveStatus(err);
             const reasonPhrase=this.resolveReasonPhrase(status);
             return new Response(JSON.stringify({
@@ -14,7 +14,7 @@ export class GlobalErrorHandlingMiddleware{
                 status,
                 headers: {"Content-Type": "application/json"},
             });
-        };
+        }).bind(this);
     }
     private resolveStatus(err: Error): number{
         if(err instanceof ChatbotException){

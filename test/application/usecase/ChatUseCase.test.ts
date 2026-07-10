@@ -64,8 +64,8 @@ class CountingRateLimiter implements RateLimiter{
         return this._consumedUserIds;
     }
 }
-describe("ChatUseCase", ()=>{
-    it("processes a message and returns a reply", async ()=>{
+describe("ChatUseCase", function() {
+    it("processes a message and returns a reply", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("Hello, adventurer!");
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -75,7 +75,7 @@ describe("ChatUseCase", ()=>{
         expect(response.reply).toBe("Hello, adventurer!");
         expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it("throws RateLimitExceededException when message limit is exceeded", async ()=>{
+    it("throws RateLimitExceededException when message limit is exceeded", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("Hello, adventurer!");
         const rateLimiter=new CountingRateLimiter([]);
@@ -83,7 +83,7 @@ describe("ChatUseCase", ()=>{
         const dto=new ChatRequestDto({userId: "user-1", message: "hi"});
         await expect(useCase.processMessage(dto, createPromptType("nethack"))).rejects.toThrow(RateLimitExceededException);
     });
-    it("streams tokens from the AI client", async ()=>{
+    it("streams tokens from the AI client", async function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("", ["Hello", ", ", "world"]);
         const rateLimiter=new CountingRateLimiter(["user-1"]);
@@ -96,15 +96,15 @@ describe("ChatUseCase", ()=>{
         expect(tokens).toEqual(["Hello", ", ", "world"]);
         expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it("throws RateLimitExceededException when stream limit is exceeded", ()=>{
+    it("throws RateLimitExceededException when stream limit is exceeded", function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
         const chatModelClient=new FixedReplyChatModelClient("", ["token"]);
         const rateLimiter=new CountingRateLimiter([]);
         const useCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const dto=new ChatRequestDto({userId: "user-1", message: "hi"});
-        expect(()=>useCase.processMessageStream(dto, createPromptType("nethack"))).toThrow(RateLimitExceededException);
+        expect(function() { return useCase.processMessageStream(dto, createPromptType("nethack")); }).toThrow(RateLimitExceededException);
     });
-    it("lists all prompt types", ()=>{
+    it("lists all prompt types", function() {
         const promptRepository=new InMemoryPromptRepository({nethack: "NetHack prompt", spoilers: "Spoiler prompt"});
         const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter([]);

@@ -6,8 +6,8 @@ function createTestApp(expectedToken: string): Hono{
     const app=new Hono();
     const middleware=new ApiTokenAuthenticationMiddleware();
     app.use(middleware.createMiddleware(expectedToken));
-    app.get("/test", (c)=>c.json({ok: true}));
-    app.onError((err, c)=>{
+    app.get("/test", function(c) { return c.json({ok: true}); });
+    app.onError(function(err, c) {
         if(err instanceof AuthenticationException){
             return c.json({message: err.message}, 401);
         }
@@ -15,8 +15,8 @@ function createTestApp(expectedToken: string): Hono{
     });
     return app;
 }
-describe("ApiTokenAuthenticationMiddleware", ()=>{
-    it("allows requests with a valid X-API-Token header", async ()=>{
+describe("ApiTokenAuthenticationMiddleware", function() {
+    it("allows requests with a valid X-API-Token header", async function() {
         const app=createTestApp("secret-token");
         const response=await app.request("/test", {
             headers: {"X-API-Token": "secret-token"},
@@ -24,13 +24,13 @@ describe("ApiTokenAuthenticationMiddleware", ()=>{
         expect(response.status).toBe(200);
         expect(await response.json()).toEqual({ok: true});
     });
-    it("rejects requests with a missing X-API-Token header", async ()=>{
+    it("rejects requests with a missing X-API-Token header", async function() {
         const app=createTestApp("secret-token");
         const response=await app.request("/test");
         expect(response.status).toBe(401);
         expect(await response.json()).toEqual({message: "Missing or invalid X-API-Token header."});
     });
-    it("rejects requests with an invalid X-API-Token header", async ()=>{
+    it("rejects requests with an invalid X-API-Token header", async function() {
         const app=createTestApp("secret-token");
         const response=await app.request("/test", {
             headers: {"X-API-Token": "wrong-token"},

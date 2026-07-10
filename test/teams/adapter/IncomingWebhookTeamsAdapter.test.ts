@@ -14,27 +14,27 @@ class EchoTeamsActivityHandler extends TeamsActivityHandler{
 let originalFetch: typeof fetch;
 function setupFetchMock(responseStatus: number): void{
     originalFetch=globalThis.fetch;
-    globalThis.fetch=async (): Promise<Response>=>{
+    globalThis.fetch=async function():Promise<Response> {
         return new Response(null, {status: responseStatus});
     };
 }
 function restoreFetchMock(): void{
     globalThis.fetch=originalFetch;
 }
-describe("IncomingWebhookTeamsAdapter", ()=>{
-    beforeEach(()=>{
+describe("IncomingWebhookTeamsAdapter", function() {
+    beforeEach(function() {
         originalFetch=globalThis.fetch;
     });
-    afterEach(()=>{
+    afterEach(function() {
         globalThis.fetch=originalFetch;
     });
-    it("wraps non-message payload into a message activity", async ()=>{
+    it("wraps non-message payload into a message activity", async function() {
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler());
         const response=await adapter.handleWebhook("hello");
         expect(response.status).toBe(200);
         expect(response.activity?.text).toBe("echo:hello");
     });
-    it("uses valid message payload directly", async ()=>{
+    it("uses valid message payload directly", async function() {
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler());
         const response=await adapter.handleWebhook({
             type: "message",
@@ -44,11 +44,11 @@ describe("IncomingWebhookTeamsAdapter", ()=>{
         expect(response.status).toBe(200);
         expect(response.activity?.text).toBe("echo:hi");
     });
-    it("posts reply activity to webhook url when configured", async ()=>{
+    it("posts reply activity to webhook url when configured", async function() {
         setupFetchMock(200);
         let capturedUrl: string | undefined;
         let capturedBody: string | undefined;
-        globalThis.fetch=async (input: RequestInfo | URL, init?: RequestInit): Promise<Response>=>{
+        globalThis.fetch=async function(input: RequestInfo | URL, init?: RequestInit):Promise<Response> {
             capturedUrl=typeof input==="string" ? input : input.toString();
             capturedBody=init?.body as string | undefined;
             return new Response(null, {status: 200});
@@ -59,9 +59,9 @@ describe("IncomingWebhookTeamsAdapter", ()=>{
         expect(JSON.parse(capturedBody ?? "{}")).toEqual({type: "message", text: "echo:hello"});
         restoreFetchMock();
     });
-    it("does not throw when reply webhook fails", async ()=>{
+    it("does not throw when reply webhook fails", async function() {
         setupFetchMock(500);
-        globalThis.fetch=async (): Promise<Response>=>{
+        globalThis.fetch=async function():Promise<Response> {
             throw new Error("network error");
         };
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler(), "https://example.com/webhook");
@@ -69,14 +69,14 @@ describe("IncomingWebhookTeamsAdapter", ()=>{
         expect(response.status).toBe(200);
         restoreFetchMock();
     });
-    it("does not post when response has no activity", async ()=>{
+    it("does not post when response has no activity", async function() {
         class NoContentHandler extends TeamsActivityHandler{
             onMessage(): TeamsActivityResponse{
                 return TeamsActivityResponse.noContent();
             }
         }
         let fetchCalled=false;
-        globalThis.fetch=async (): Promise<Response>=>{
+        globalThis.fetch=async function():Promise<Response> {
             fetchCalled=true;
             return new Response(null, {status: 200});
         };
