@@ -91,10 +91,12 @@ Incoming `X-API-Token` headers are matched against the full set. This allows dis
 
 ## Programmatic Library API
 
-The library can be embedded in any Node.js application without running a web server.
+The library can be embedded in any Node.js application without running a web server. Rate limiting is disabled by default in programmatic use; it activates only when the HTTP server is started.
+
+### Quick start (three lines)
 
 ```typescript
-import {NethackChatbotBuilder, AiConfiguration, InMemoryConversationRepository} from "nethack-chatbot";
+import {NethackChatbotBuilder, AiConfiguration} from "nethack-chatbot";
 
 const chatbot=await NethackChatbotBuilder.create()
     .withAiConfiguration(new AiConfiguration({
@@ -102,30 +104,78 @@ const chatbot=await NethackChatbotBuilder.create()
         model: "deepseek-v4-flash",
         baseUrl: "https://api.deepseek.com",
     }))
+    .withSystemPrompt("You are a helpful NetHack expert.")
+    .build();
+
+const response=await chatbot.chat({userId:"alice",message:"What is NetHack?"},"default");
+```
+
+No prompts directory, no rate limit configuration, no boilerplate. The builder defaults to no rate limiting and no conversation repository when omitted.
+
+### Inline prompt (no filesystem)
+
+Use `withSystemPrompt()` instead of `withPromptsDirectory()` to skip filesystem I/O entirely. The prompt type defaults to `"default"` but can be customized via the second argument.
+
+```typescript
+const chatbot=await NethackChatbotBuilder.create()
+    .withAiConfiguration(new AiConfiguration({apiKey, model, baseUrl}))
+    .withSystemPrompt("You are a witty rogue who speaks in riddles.", "riddler")
+    .build();
+
+const riddle=await chatbot.chat({userId:"alice",message:"Tell me a riddle"},"riddler");
+```
+
+### Filesystem prompts (required for the server; optional for embedding)
+
+```typescript
+const chatbot=await NethackChatbotBuilder.create()
+    .withAiConfiguration(new AiConfiguration({apiKey, model, baseUrl}))
     .withConversationRepository(new InMemoryConversationRepository())
     .withPromptsDirectory("./prompts")
     .build();
 
-// Context-managed chat (per-user history is stored and trimmed automatically)
 const r1=await chatbot.chat({userId:"alice",message:"Hi, I'm Alice"},"casual");
 const r2=await chatbot.chat({userId:"alice",message:"What's my name?"},"casual");
+```
 
-// Stream with context
+### Conversation context
+
+When `withConversationRepository()` is provided, the chatbot maintains per-user history across calls. The RWAT algorithm manages the context window automatically. When omitted, each call is stateless.
+
+### Stream with context
+
+```typescript
 for await(const token of chatbot.chatStream({userId:"alice",message:"Tell me more"},"casual")){
     process.stdout.write(token);
 }
+```
 
-// Direct call with raw message array (no context management; caller owns the history)
+### Direct LLM call (no context, no prompt system)
+
+```typescript
+import {ChatMessage, ChatRoleValues} from "nethack-chatbot";
+
 const reply=await chatbot.chatDirect([
     new ChatMessage(ChatRoleValues.system, "You are a helpful assistant."),
     new ChatMessage(ChatRoleValues.user, "What is NetHack?"),
 ]);
+```
 
-// List available prompt types
+The `chatDirect` method bypasses the prompt repository and conversation history entirely. The caller owns the full message array.
+
+### List available prompt types
+
+```typescript
 const prompts: readonly string[]=chatbot.listPrompts();
 ```
 
-The `NethackChatbotBuilder` accepts an optional `ConversationRepository`. When omitted, the chatbot operates without context persistence (each call is stateless). Implement a custom `ConversationRepository` to store history in a database or cache.
+### Rate limiting
+
+Rate limiting is enabled only when `withRateLimitConfiguration()` is called on the builder. It is inactive by default, making programmatic integration seamless. The HTTP server entry point (`server.ts`) always configures rate limiting.
+
+### Custom conversation storage
+
+Implement `ConversationRepository` to persist conversation history in a database, Redis, or any other store. When omitted, the chatbot operates without context persistence.
 
 ## Microsoft Teams Integration
 
