@@ -27,3 +27,4 @@ export {OpenAiCompatibleChatModelClient} from "./infrastructure/ai/OpenAiCompati
 export {DeepSeekChatModelClient} from "./infrastructure/ai/DeepSeekChatModelClient.js";
 export {TokenBucketRateLimiter} from "./infrastructure/ratelimit/TokenBucketRateLimiter.js";
 export {FileSystemPromptRepository} from "./infrastructure/persistence/FileSystemPromptRepository.js";
+export {StaticPromptRepository} from "./infrastructure/persistence/StaticPromptRepository.js";
