@@ -22,10 +22,10 @@ const KEY_PHRASES: readonly string[]=[
 export class ChatUseCase{
     private readonly _promptRepository: PromptRepository;
     private readonly _chatModelClient: ChatModelClient;
-    private readonly _rateLimiter: RateLimiter;
+    private readonly _rateLimiter: RateLimiter | undefined;
     private readonly _conversationRepository: ConversationRepository;
     private readonly _maxContextTokens: number;
-    constructor(promptRepository: PromptRepository, chatModelClient: ChatModelClient, rateLimiter: RateLimiter, conversationRepository?: ConversationRepository | undefined, maxContextTokens?: number){
+    constructor(promptRepository: PromptRepository, chatModelClient: ChatModelClient, rateLimiter?: RateLimiter | undefined, conversationRepository?: ConversationRepository | undefined, maxContextTokens?: number){
         this._promptRepository=promptRepository;
         this._chatModelClient=chatModelClient;
         this._rateLimiter=rateLimiter;
@@ -155,7 +155,7 @@ export class ChatUseCase{
         return selected;
     }
     async processMessage(dto: ChatRequestDto, promptType: PromptType): Promise<ChatResponseDto>{
-        if(!this._rateLimiter.tryConsume(dto.userId)){
+        if(this._rateLimiter!==undefined&&!this._rateLimiter.tryConsume(dto.userId)){
             throw new RateLimitExceededException("Rate limit exceeded. Please wait before sending more messages.");
         }
         const systemPrompt=this._promptRepository.findByType(promptType);
@@ -177,7 +177,7 @@ export class ChatUseCase{
         return new ChatResponseDto(reply);
     }
     processMessageStream(dto: ChatRequestDto, promptType: PromptType): AsyncIterable<string>{
-        if(!this._rateLimiter.tryConsume(dto.userId)){
+        if(this._rateLimiter!==undefined&&!this._rateLimiter.tryConsume(dto.userId)){
             throw new RateLimitExceededException("Rate limit exceeded. Please wait before sending more messages.");
         }
         const systemPrompt=this._promptRepository.findByType(promptType);
