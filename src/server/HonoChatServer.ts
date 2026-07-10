@@ -14,12 +14,12 @@ export type TeamsServerConfiguration={
 };
 export class HonoChatServer{
     private readonly _app: Hono;
-    constructor(chatUseCase: ChatUseCase, apiToken: string, teamsHandler?: TeamsActivityHandler | undefined, teamsConfiguration?: TeamsServerConfiguration | undefined){
+    constructor(chatUseCase: ChatUseCase, apiTokens: string | readonly string[], teamsHandler?: TeamsActivityHandler | undefined, teamsConfiguration?: TeamsServerConfiguration | undefined){
         this._app=new Hono();
         if(teamsHandler!==undefined && teamsConfiguration!==undefined){
             this.registerTeamsRoutes(teamsHandler, teamsConfiguration);
         }
-        this._app.use(new ApiTokenAuthenticationMiddleware().createMiddleware(apiToken));
+        this._app.use(new ApiTokenAuthenticationMiddleware().createMiddleware(apiTokens));
         new PromptRouteController().registerRoutes(this._app, chatUseCase);
         new ChatRouteController().registerRoutes(this._app, chatUseCase);
         new ChatStreamRouteController().registerRoutes(this._app, chatUseCase);
