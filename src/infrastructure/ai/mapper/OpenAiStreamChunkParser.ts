@@ -9,7 +9,7 @@ export function parseStreamChunk(line: string): string | null{
     }
     try{
         const parsed=JSON.parse(data) as {choices?: [{delta?: {content?: string}}]};
-        const delta=parsed.choices?.[0]?.delta;
+        const delta=(function(__o){return __o!==undefined&&__o!==null?(function(__o){return __o!==undefined&&__o!==null?__o.delta:undefined;})(__o[0]):undefined;})(parsed.choices);
         if(delta===undefined){
             return null;
         }

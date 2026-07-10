@@ -17,7 +17,7 @@ export class NethackChatbotTeamsActivityHandler extends TeamsActivityHandler{
         if(text===undefined){
             return TeamsActivityResponse.noContent();
         }
-        const userId=activity.from?.id ?? "teams-user";
+        const userId=(function(__o){return __o!==undefined&&__o!==null?__o.id:undefined;})(activity.from) ?? "teams-user";
         const requestDto=new ChatRequestDto({userId, message: text});
         const response=await this._chatUseCase.processMessage(requestDto, createPromptType(this._defaultPromptType));
         const replyActivity=new TeamsActivity({

@@ -21,7 +21,7 @@ export class TeamsActivityResponse{
     toJSON(): {status: number; activity: Record<string, unknown> | undefined}{
         return {
             status: this._status,
-            activity: this._activity?.toJSON(),
+            activity: (function(__o){return __o!==undefined&&__o!==null?__o.toJSON():undefined;})(this._activity),
         };
     }
 }

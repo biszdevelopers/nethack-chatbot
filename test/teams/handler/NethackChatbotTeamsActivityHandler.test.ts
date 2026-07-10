@@ -62,15 +62,15 @@ describe("NethackChatbotTeamsActivityHandler", function() {
         const handler=new NethackChatbotTeamsActivityHandler(createChatUseCase("Greetings, adventurer!"), "nethack");
         const response=await handler.onMessage(createMessageActivity("hello"));
         expect(response.status).toBe(200);
-        expect(response.activity?.text).toBe("Greetings, adventurer!");
-        expect(response.activity?.conversation?.id).toBe("conversation-1");
-        expect(response.activity?.from?.id).toBe("bot-1");
-        expect(response.activity?.recipient?.id).toBe("user-1");
+        expect((function(__o){return __o!==undefined&&__o!==null?__o.text:undefined;})(response.activity)).toBe("Greetings, adventurer!");
+        expect((function(__o){return __o!==undefined&&__o!==null?(function(__o){return __o!==undefined&&__o!==null?__o.id:undefined;})(__o.conversation):undefined;})(response.activity)).toBe("conversation-1");
+        expect((function(__o){return __o!==undefined&&__o!==null?(function(__o){return __o!==undefined&&__o!==null?__o.id:undefined;})(__o.from):undefined;})(response.activity)).toBe("bot-1");
+        expect((function(__o){return __o!==undefined&&__o!==null?(function(__o){return __o!==undefined&&__o!==null?__o.id:undefined;})(__o.recipient):undefined;})(response.activity)).toBe("user-1");
     });
     it("uses fallback user id when from is missing", async function() {
         const handler=new NethackChatbotTeamsActivityHandler(createChatUseCase("Hello!"), "nethack");
         const response=await handler.onMessage(new TeamsActivity({type: "message", text: "hi"}));
         expect(response.status).toBe(200);
-        expect(response.activity?.text).toBe("Hello!");
+        expect((function(__o){return __o!==undefined&&__o!==null?__o.text:undefined;})(response.activity)).toBe("Hello!");
     });
 });

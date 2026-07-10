@@ -32,7 +32,7 @@ describe("IncomingWebhookTeamsAdapter", function() {
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler());
         const response=await adapter.handleWebhook("hello");
         expect(response.status).toBe(200);
-        expect(response.activity?.text).toBe("echo:hello");
+        expect((function(__o){return __o!==undefined&&__o!==null?__o.text:undefined;})(response.activity)).toBe("echo:hello");
     });
     it("uses valid message payload directly", async function() {
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler());
@@ -42,7 +42,7 @@ describe("IncomingWebhookTeamsAdapter", function() {
             from: {id: "user-1", name: "User One"},
         });
         expect(response.status).toBe(200);
-        expect(response.activity?.text).toBe("echo:hi");
+        expect((function(__o){return __o!==undefined&&__o!==null?__o.text:undefined;})(response.activity)).toBe("echo:hi");
     });
     it("posts reply activity to webhook url when configured", async function() {
         setupFetchMock(200);
@@ -50,7 +50,7 @@ describe("IncomingWebhookTeamsAdapter", function() {
         let capturedBody: string | undefined;
         globalThis.fetch=async function(input: RequestInfo | URL, init?: RequestInit):Promise<Response> {
             capturedUrl=typeof input==="string" ? input : input.toString();
-            capturedBody=init?.body as string | undefined;
+            capturedBody=(function(__o){return __o!==undefined&&__o!==null?__o.body:undefined;})(init) as string | undefined;
             return new Response(null, {status: 200});
         };
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler(), "https://example.com/webhook");
