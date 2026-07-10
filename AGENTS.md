@@ -81,6 +81,19 @@ This project is intentionally Java-flavored OOP. Every rule below is enforced:
 - ESLint disables ALL spacing rules intentionally — do not add a formatter (Prettier, Biome, etc.).
 - Smoke test files (`test/smoke/`) are ignored by ESLint — they validate the build artifact.
 
+## Documentation — keep docs/ in sync
+
+Documentation lives in `docs/`. When you add, remove, or change any API endpoint, library method, configuration variable, error type, or behavioral algorithm, update the matching `.md` file in `docs/` in the same commit. The README is a concise overview only — all specifics belong in `docs/`.
+
+| docs file | Covers |
+|---|---|
+| `docs/api.md` | REST endpoints, authentication, error format |
+| `docs/library.md` | Builder, chatbot class, all types, all errors |
+| `docs/configuration.md` | Env vars, rate limiting, prompts, AI providers |
+| `docs/context.md` | RWAT algorithm, conversation repos, token estimation |
+| `docs/teams.md` | Bot Framework, webhooks, handler |
+| `docs/demo.md` | Demo proxy, frontend files, usage |
+
 ## Context and chat architecture
 
 - **`ConversationRepository`** (`domain/port/`) — interface for per-user message history. Default no-op. `InMemoryConversationRepository` (`infrastructure/persistence/`) stores up to 20 messages per user in process memory.
