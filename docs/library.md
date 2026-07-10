@@ -6,18 +6,29 @@ The library can be imported and used directly in any Node.js or Bun application 
 
 ## Installation
 
+The package is not published to a registry. Build the dist bundle from the repository root, then import from the dist output:
+
 ```bash
-npm install nethack-chatbot
-# or
-bun add nethack-chatbot
+bun run build
+```
+
+The build produces `dist/index.mjs` (ESM), `dist/index.cjs` (CommonJS), and `dist/index.d.ts` (type declarations). Import via path or local dependency:
+
+```typescript
+// Import from the built dist bundle (relative to your project)
+import {NethackChatbotBuilder} from "./dist/index.mjs";
 ```
 
 ---
 
 ## Quick Start
 
+```bash
+bun run build
+```
+
 ```typescript
-import {NethackChatbotBuilder, AiConfiguration} from "nethack-chatbot";
+import {NethackChatbotBuilder, AiConfiguration} from "./dist/index.mjs";
 
 const chatbot=await NethackChatbotBuilder.create()
     .withAiConfiguration(new AiConfiguration({
@@ -88,7 +99,7 @@ builder.withRateLimitConfiguration(new RateLimitConfiguration({
 Enables per-user conversation history. When omitted, each `chat()` call is stateless (no context retained).
 
 ```typescript
-import {InMemoryConversationRepository} from "nethack-chatbot";
+import {InMemoryConversationRepository} from "./dist/index.mjs";
 builder.withConversationRepository(new InMemoryConversationRepository());
 ```
 
@@ -146,7 +157,7 @@ for await(const token of chatbot.chatStream(
 Calls the LLM directly with a caller-provided message array. Bypasses the prompt repository, conversation history, and rate limiter entirely. The caller owns all context management.
 
 ```typescript
-import {ChatMessage, ChatRoleValues} from "nethack-chatbot";
+import {ChatMessage, ChatRoleValues} from "./dist/index.mjs";
 
 const reply=await chatbot.chatDirect([
     new ChatMessage(ChatRoleValues.system, "You are a poet."),
@@ -290,7 +301,7 @@ All library errors extend `ChatbotException`:
 | `ValidationException` | 400 | Invalid request parameters. |
 
 ```typescript
-import {ValidationException, RateLimitExceededException} from "nethack-chatbot";
+import {ValidationException, RateLimitExceededException} from "./dist/index.mjs";
 
 try{
     const result=await chatbot.chat({userId:"", message:""}, "casual");
