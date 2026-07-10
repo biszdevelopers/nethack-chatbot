@@ -9,6 +9,7 @@ export default defineConfig([
             entryFileNames: "index.mjs",
             format: "esm"
         },
+        minify:true,
     },
     {
         input: "src/index.ts",
@@ -18,5 +19,6 @@ export default defineConfig([
             entryFileNames: "index.cjs",
             format: "cjs"
         },
+        minify:true,
     }
 ]);

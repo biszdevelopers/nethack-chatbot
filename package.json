@@ -6,7 +6,7 @@
     "types": "dist/index.d.ts",
     "scripts": {
         "dev": "bun run --watch src/server.ts",
-        "build": "rolldown -c && tsc --emitDeclarationOnly",
+        "build": "rm -rf dist && rolldown -c && dts-bundle-generator --no-check --out-file dist/index.d.ts src/index.ts",
         "test": "vitest run",
         "typecheck": "tsc --noEmit",
         "lint": "eslint src test"
@@ -22,8 +22,8 @@
         "@types/node": "^26.1.1",
         "eslint": "^10.6.0",
         "rolldown": "1.1.5",
-        "rolldown-plugin-dts": "0.27.4",
-        "typescript": "^6.0.3",
+        "dts-bundle-generator": "^9.5.1",
+        "typescript": "^5.8.3",
         "typescript-eslint": "^8.63.0",
         "vitest": "4.1.10"
     }
