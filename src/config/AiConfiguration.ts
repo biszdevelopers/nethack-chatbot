@@ -8,6 +8,7 @@ export class AiConfiguration{
         this.baseUrl=configuration.baseUrl;
     }
     static createDefault(): AiConfiguration{
+        // Legacy defaults preserved for backward compatibility with the Spring Boot configuration.
         return new AiConfiguration({
             apiKey: process.env.OPENAI_API_KEY ?? '',
             model: 'deepseek-v4-flash',
