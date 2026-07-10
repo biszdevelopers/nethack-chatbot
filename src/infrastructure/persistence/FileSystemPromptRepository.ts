@@ -1,8 +1,8 @@
-import {readdir, readFile} from 'fs/promises';
-import {join} from 'path';
-import {PromptRepository} from '../../domain/port/PromptRepository.js';
-import {PromptType, createPromptType} from '../../domain/model/PromptType.js';
-import {PromptNotFoundException} from '../../domain/exception/PromptNotFoundException.js';
+import {readdir, readFile} from "fs/promises";
+import {join} from "path";
+import {PromptRepository} from "../../domain/port/PromptRepository.js";
+import {PromptType, createPromptType} from "../../domain/model/PromptType.js";
+import {PromptNotFoundException} from "../../domain/exception/PromptNotFoundException.js";
 export class FileSystemPromptRepository implements PromptRepository{
     private readonly _directoryPath: string;
     private readonly _promptsByType: Map<PromptType, string>;
@@ -19,11 +19,11 @@ export class FileSystemPromptRepository implements PromptRepository{
             if(!entry.isFile()){
                 continue;
             }
-            if(!entry.name.endsWith('.md')){
+            if(!entry.name.endsWith(".md")){
                 continue;
             }
             const filePath=join(directoryPath, entry.name);
-            const content=await readFile(filePath, 'utf-8');
+            const content=await readFile(filePath, "utf-8");
             const type=createPromptType(entry.name.slice(0, -3));
             repository._promptsByType.set(type, content.trim());
             repository._promptTypes.push(type);

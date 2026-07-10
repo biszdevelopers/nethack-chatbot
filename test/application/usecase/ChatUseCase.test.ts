@@ -1,14 +1,14 @@
-import {describe, expect, it} from 'vitest';
-import {ChatUseCase} from '../../../src/application/usecase/ChatUseCase.js';
-import {ChatRequestDto} from '../../../src/application/dto/ChatRequestDto.js';
-import {ChatResponseDto} from '../../../src/application/dto/ChatResponseDto.js';
-import {PromptListResponseDto} from '../../../src/application/dto/PromptListResponseDto.js';
-import {PromptRepository} from '../../../src/domain/port/PromptRepository.js';
-import {ChatModelClient} from '../../../src/domain/port/ChatModelClient.js';
-import {RateLimiter} from '../../../src/domain/port/RateLimiter.js';
-import {PromptType, createPromptType} from '../../../src/domain/model/PromptType.js';
-import {ChatMessage} from '../../../src/domain/model/ChatMessage.js';
-import {RateLimitExceededException} from '../../../src/domain/exception/RateLimitExceededException.js';
+import {describe, expect, it} from "vitest";
+import {ChatUseCase} from "../../../src/application/usecase/ChatUseCase.js";
+import {ChatRequestDto} from "../../../src/application/dto/ChatRequestDto.js";
+import {ChatResponseDto} from "../../../src/application/dto/ChatResponseDto.js";
+import {PromptListResponseDto} from "../../../src/application/dto/PromptListResponseDto.js";
+import {PromptRepository} from "../../../src/domain/port/PromptRepository.js";
+import {ChatModelClient} from "../../../src/domain/port/ChatModelClient.js";
+import {RateLimiter} from "../../../src/domain/port/RateLimiter.js";
+import {PromptType, createPromptType} from "../../../src/domain/model/PromptType.js";
+import {ChatMessage} from "../../../src/domain/model/ChatMessage.js";
+import {RateLimitExceededException} from "../../../src/domain/exception/RateLimitExceededException.js";
 class InMemoryPromptRepository implements PromptRepository{
     private readonly _prompts: Map<PromptType, string>;
     constructor(prompts: Record<string, string>){
@@ -20,7 +20,7 @@ class InMemoryPromptRepository implements PromptRepository{
     findByType(type: PromptType): string{
         const prompt=this._prompts.get(type);
         if(prompt===undefined){
-            throw new Error('Prompt not found: '+type);
+            throw new Error("Prompt not found: "+type);
         }
         return prompt;
     }
@@ -64,52 +64,52 @@ class CountingRateLimiter implements RateLimiter{
         return this._consumedUserIds;
     }
 }
-describe('ChatUseCase', ()=>{
-    it('processes a message and returns a reply', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('Hello, adventurer!');
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+describe("ChatUseCase", ()=>{
+    it("processes a message and returns a reply", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("Hello, adventurer!");
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const useCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
-        const dto=new ChatRequestDto({userId: 'user-1', message: 'hi'});
-        const response: ChatResponseDto=await useCase.processMessage(dto, createPromptType('nethack'));
-        expect(response.reply).toBe('Hello, adventurer!');
-        expect(rateLimiter.consumedUserIds).toEqual(['user-1']);
+        const dto=new ChatRequestDto({userId: "user-1", message: "hi"});
+        const response: ChatResponseDto=await useCase.processMessage(dto, createPromptType("nethack"));
+        expect(response.reply).toBe("Hello, adventurer!");
+        expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it('throws RateLimitExceededException when message limit is exceeded', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('Hello, adventurer!');
+    it("throws RateLimitExceededException when message limit is exceeded", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("Hello, adventurer!");
         const rateLimiter=new CountingRateLimiter([]);
         const useCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
-        const dto=new ChatRequestDto({userId: 'user-1', message: 'hi'});
-        await expect(useCase.processMessage(dto, createPromptType('nethack'))).rejects.toThrow(RateLimitExceededException);
+        const dto=new ChatRequestDto({userId: "user-1", message: "hi"});
+        await expect(useCase.processMessage(dto, createPromptType("nethack"))).rejects.toThrow(RateLimitExceededException);
     });
-    it('streams tokens from the AI client', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('', ['Hello', ', ', 'world']);
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+    it("streams tokens from the AI client", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("", ["Hello", ", ", "world"]);
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const useCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
-        const dto=new ChatRequestDto({userId: 'user-1', message: 'hi'});
+        const dto=new ChatRequestDto({userId: "user-1", message: "hi"});
         const tokens: string[]=[];
-        for await(const token of useCase.processMessageStream(dto, createPromptType('nethack'))){
+        for await(const token of useCase.processMessageStream(dto, createPromptType("nethack"))){
             tokens.push(token);
         }
-        expect(tokens).toEqual(['Hello', ', ', 'world']);
-        expect(rateLimiter.consumedUserIds).toEqual(['user-1']);
+        expect(tokens).toEqual(["Hello", ", ", "world"]);
+        expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it('throws RateLimitExceededException when stream limit is exceeded', ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('', ['token']);
+    it("throws RateLimitExceededException when stream limit is exceeded", ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("", ["token"]);
         const rateLimiter=new CountingRateLimiter([]);
         const useCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
-        const dto=new ChatRequestDto({userId: 'user-1', message: 'hi'});
-        expect(()=>useCase.processMessageStream(dto, createPromptType('nethack'))).toThrow(RateLimitExceededException);
+        const dto=new ChatRequestDto({userId: "user-1", message: "hi"});
+        expect(()=>useCase.processMessageStream(dto, createPromptType("nethack"))).toThrow(RateLimitExceededException);
     });
-    it('lists all prompt types', ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'NetHack prompt', spoilers: 'Spoiler prompt'});
-        const chatModelClient=new FixedReplyChatModelClient('');
+    it("lists all prompt types", ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "NetHack prompt", spoilers: "Spoiler prompt"});
+        const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter([]);
         const useCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const response: PromptListResponseDto=useCase.listPromptTypes();
-        expect(response.promptTypes).toEqual([createPromptType('nethack'), createPromptType('spoilers')]);
+        expect(response.promptTypes).toEqual([createPromptType("nethack"), createPromptType("spoilers")]);
     });
 });

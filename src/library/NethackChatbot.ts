@@ -1,7 +1,7 @@
-import {ChatUseCase} from '../application/usecase/ChatUseCase.js';
-import {ChatRequestDto} from '../application/dto/ChatRequestDto.js';
-import {createPromptType} from '../domain/model/PromptType.js';
-import {ValidationException} from '../domain/exception/ValidationException.js';
+import {ChatUseCase} from "../application/usecase/ChatUseCase.js";
+import {ChatRequestDto} from "../application/dto/ChatRequestDto.js";
+import {createPromptType} from "../domain/model/PromptType.js";
+import {ValidationException} from "../domain/exception/ValidationException.js";
 export class NethackChatbot{
     private readonly _chatUseCase: ChatUseCase;
     constructor(chatUseCase: ChatUseCase){
@@ -22,11 +22,11 @@ export class NethackChatbot{
         return this._chatUseCase.listPromptTypes().promptTypes;
     }
     private _validateRequest(request: {userId: string; message: string}): void{
-        if(request.userId.trim()===''){
-            throw new ValidationException('userId is required');
+        if(request.userId.trim()===""){
+            throw new ValidationException("userId is required");
         }
-        if(request.message.trim()===''){
-            throw new ValidationException('message is required');
+        if(request.message.trim()===""){
+            throw new ValidationException("message is required");
         }
     }
 }

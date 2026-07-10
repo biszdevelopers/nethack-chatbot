@@ -1,4 +1,4 @@
-import {ChatRole} from './ChatRole.js';
+import {ChatRole} from "./ChatRole.js";
 export class ChatMessage{
     private readonly _role: ChatRole;
     private readonly _content: string;

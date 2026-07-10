@@ -1,10 +1,10 @@
-import {ChatModelClient} from '../../domain/port/ChatModelClient.js';
-import {ChatMessage} from '../../domain/model/ChatMessage.js';
-import {AiConfiguration} from '../../config/AiConfiguration.js';
-import {OpenAiChatCompletionRequest} from './dto/OpenAiChatCompletionRequest.js';
-import {OpenAiChatCompletionResponse} from './dto/OpenAiChatCompletionResponse.js';
-import {parseStreamChunk} from './mapper/OpenAiStreamChunkParser.js';
-const FALLBACK_RESPONSE='Sorry, I couldn\'t generate a response.';
+import {ChatModelClient} from "../../domain/port/ChatModelClient.js";
+import {ChatMessage} from "../../domain/model/ChatMessage.js";
+import {AiConfiguration} from "../../config/AiConfiguration.js";
+import {OpenAiChatCompletionRequest} from "./dto/OpenAiChatCompletionRequest.js";
+import {OpenAiChatCompletionResponse} from "./dto/OpenAiChatCompletionResponse.js";
+import {parseStreamChunk} from "./mapper/OpenAiStreamChunkParser.js";
+const FALLBACK_RESPONSE="Sorry, I couldn't generate a response.";
 export class OpenAiCompatibleChatModelClient implements ChatModelClient{
     private readonly _configuration: AiConfiguration;
     constructor(configuration: AiConfiguration){
@@ -13,10 +13,10 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
     async complete(messages: readonly ChatMessage[]): Promise<string>{
         const requestBody=this.buildRequestBody(messages, false);
         const response=await fetch(`${this._configuration.baseUrl}/chat/completions`, {
-            method: 'POST',
+            method: "POST",
             headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${this._configuration.apiKey}`,
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${this._configuration.apiKey}`,
             },
             body: JSON.stringify(requestBody),
         });
@@ -30,10 +30,10 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
     async *completeStream(messages: readonly ChatMessage[]): AsyncIterable<string>{
         const requestBody=this.buildRequestBody(messages, true);
         const response=await fetch(`${this._configuration.baseUrl}/chat/completions`, {
-            method: 'POST',
+            method: "POST",
             headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${this._configuration.apiKey}`,
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${this._configuration.apiKey}`,
             },
             body: JSON.stringify(requestBody),
         });
@@ -42,7 +42,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
         }
         const reader=response.body.getReader();
         const decoder=new TextDecoder();
-        let buffer='';
+        let buffer="";
         try{
             while(true){
                 const {done, value}=await reader.read();
@@ -50,8 +50,8 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
                     break;
                 }
                 buffer+=decoder.decode(value, {stream: true});
-                const lines=buffer.split('\n');
-                buffer=lines.pop() ?? '';
+                const lines=buffer.split("\n");
+                buffer=lines.pop() ?? "";
                 for(const line of lines){
                     const token=parseStreamChunk(line);
                     if(token!==null){
@@ -59,7 +59,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
                     }
                 }
             }
-            if(buffer!==''){
+            if(buffer!==""){
                 const token=parseStreamChunk(buffer);
                 if(token!==null){
                     yield token;
@@ -76,7 +76,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
             messages: messages.map(message=>message.toOpenAiMessage()),
             temperature: 0.7,
             stream,
-            thinking: {type: 'disabled'},
+            thinking: {type: "disabled"},
         };
     }
 }

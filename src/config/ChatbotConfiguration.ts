@@ -1,5 +1,5 @@
-import {AiConfiguration} from './AiConfiguration.js';
-import {RateLimitConfiguration} from './RateLimitConfiguration.js';
+import {AiConfiguration} from "./AiConfiguration.js";
+import {RateLimitConfiguration} from "./RateLimitConfiguration.js";
 export class ChatbotConfiguration{
     readonly aiConfiguration: AiConfiguration;
     readonly rateLimitConfiguration: RateLimitConfiguration;
@@ -13,7 +13,7 @@ export class ChatbotConfiguration{
         return new ChatbotConfiguration({
             aiConfiguration: AiConfiguration.createDefault(),
             rateLimitConfiguration: RateLimitConfiguration.createDefault(),
-            apiToken: '',
+            apiToken: "",
         });
     }
 }

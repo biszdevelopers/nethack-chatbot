@@ -1,4 +1,4 @@
-import {TeamsActivity} from './TeamsActivity.js';
+import {TeamsActivity} from "./TeamsActivity.js";
 export class TeamsActivityResponse{
     private readonly _status: number;
     private readonly _activity: TeamsActivity | undefined;

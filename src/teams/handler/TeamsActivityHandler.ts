@@ -1,6 +1,6 @@
-import {TeamsActivity} from '../model/TeamsActivity.js';
-import {TeamsActivityResponse} from '../model/TeamsActivityResponse.js';
-import {TeamsActivityTypes} from '../model/TeamsActivityTypes.js';
+import {TeamsActivity} from "../model/TeamsActivity.js";
+import {TeamsActivityResponse} from "../model/TeamsActivityResponse.js";
+import {TeamsActivityTypes} from "../model/TeamsActivityTypes.js";
 export abstract class TeamsActivityHandler{
     onMessage(_activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
         return TeamsActivityResponse.noContent();

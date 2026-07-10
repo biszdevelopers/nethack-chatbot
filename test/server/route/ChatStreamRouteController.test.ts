@@ -1,17 +1,17 @@
-import {describe, expect, it} from 'vitest';
-import {HonoChatServer} from '../../../src/server/HonoChatServer.js';
-import {ChatUseCase} from '../../../src/application/usecase/ChatUseCase.js';
-import {PromptRepository} from '../../../src/domain/port/PromptRepository.js';
-import {ChatModelClient} from '../../../src/domain/port/ChatModelClient.js';
-import {RateLimiter} from '../../../src/domain/port/RateLimiter.js';
-import {PromptType, createPromptType} from '../../../src/domain/model/PromptType.js';
+import {describe, expect, it} from "vitest";
+import {HonoChatServer} from "../../../src/server/HonoChatServer.js";
+import {ChatUseCase} from "../../../src/application/usecase/ChatUseCase.js";
+import {PromptRepository} from "../../../src/domain/port/PromptRepository.js";
+import {ChatModelClient} from "../../../src/domain/port/ChatModelClient.js";
+import {RateLimiter} from "../../../src/domain/port/RateLimiter.js";
+import {PromptType, createPromptType} from "../../../src/domain/model/PromptType.js";
 class StaticPromptRepository implements PromptRepository{
     private readonly _prompts: Record<string, string>;
     constructor(prompts: Record<string, string>){
         this._prompts=prompts;
     }
     findByType(type: PromptType): string{
-        return this._prompts[type] ?? '';
+        return this._prompts[type] ?? "";
     }
     findAllTypes(): readonly PromptType[]{
         return Object.keys(this._prompts).map(createPromptType);
@@ -23,7 +23,7 @@ class StreamingChatModelClient implements ChatModelClient{
         this._tokens=tokens;
     }
     async complete(): Promise<string>{
-        return this._tokens.join('');
+        return this._tokens.join("");
     }
     async *completeStream(): AsyncIterable<string>{
         for(const token of this._tokens){
@@ -37,43 +37,43 @@ class AllowAllRateLimiter implements RateLimiter{
     }
 }
 function createServer(tokens: readonly string[]): HonoChatServer{
-    const promptRepository=new StaticPromptRepository({nethack: 'You are a NetHack assistant.'});
+    const promptRepository=new StaticPromptRepository({nethack: "You are a NetHack assistant."});
     const chatModelClient=new StreamingChatModelClient(tokens);
     const rateLimiter=new AllowAllRateLimiter();
     const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
-    return new HonoChatServer(chatUseCase, 'test-token');
+    return new HonoChatServer(chatUseCase, "test-token");
 }
 function createStreamRequest(body: Record<string, string>, token?: string): Request{
-    const headers: Record<string, string>={'Content-Type': 'application/json'};
+    const headers: Record<string, string>={"Content-Type": "application/json"};
     if(token!==undefined){
-        headers['X-API-Token']=token;
+        headers["X-API-Token"]=token;
     }
-    return new Request('http://localhost/api/chat/nethack/stream', {
-        method: 'POST',
+    return new Request("http://localhost/api/chat/nethack/stream", {
+        method: "POST",
         headers,
         body: JSON.stringify(body),
     });
 }
-describe('ChatStreamRouteController', ()=>{
-    it('streams tokens as SSE events for a valid request', async ()=>{
-        const server=createServer(['Hello', ', ', 'world']);
-        const response=await server.fetch(createStreamRequest({userId: 'user-1', message: 'hi'}, 'test-token'));
+describe("ChatStreamRouteController", ()=>{
+    it("streams tokens as SSE events for a valid request", async ()=>{
+        const server=createServer(["Hello", ", ", "world"]);
+        const response=await server.fetch(createStreamRequest({userId: "user-1", message: "hi"}, "test-token"));
         expect(response.status).toBe(200);
-        expect(response.headers.get('Content-Type')).toMatch(/text\/event-stream/);
+        expect(response.headers.get("Content-Type")).toMatch(/text\/event-stream/);
         const body=await response.text();
-        expect(body).toContain('event: message');
-        expect(body).toContain('data: Hello');
-        expect(body).toContain('data: , ');
-        expect(body).toContain('data: world');
+        expect(body).toContain("event: message");
+        expect(body).toContain("data: Hello");
+        expect(body).toContain("data: , ");
+        expect(body).toContain("data: world");
     });
-    it('rejects requests without an API token', async ()=>{
-        const server=createServer(['token']);
-        const response=await server.fetch(createStreamRequest({userId: 'user-1', message: 'hi'}));
+    it("rejects requests without an API token", async ()=>{
+        const server=createServer(["token"]);
+        const response=await server.fetch(createStreamRequest({userId: "user-1", message: "hi"}));
         expect(response.status).toBe(401);
     });
-    it('rejects requests with an invalid body', async ()=>{
-        const server=createServer(['token']);
-        const response=await server.fetch(createStreamRequest({userId: '', message: ''}, 'test-token'));
+    it("rejects requests with an invalid body", async ()=>{
+        const server=createServer(["token"]);
+        const response=await server.fetch(createStreamRequest({userId: "", message: ""}, "test-token"));
         expect(response.status).toBe(400);
     });
 });

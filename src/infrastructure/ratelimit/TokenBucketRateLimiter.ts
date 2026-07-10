@@ -1,6 +1,6 @@
-import {RateLimiter} from '../../domain/port/RateLimiter.js';
-import {RateLimitConfiguration} from '../../config/RateLimitConfiguration.js';
-import {TokenBucket} from './TokenBucket.js';
+import {RateLimiter} from "../../domain/port/RateLimiter.js";
+import {RateLimitConfiguration} from "../../config/RateLimitConfiguration.js";
+import {TokenBucket} from "./TokenBucket.js";
 export class TokenBucketRateLimiter implements RateLimiter{
     private readonly _configuration: RateLimitConfiguration;
     private readonly _buckets: Map<string, TokenBucket>;

@@ -25,7 +25,7 @@ export class RateLimitConfiguration{
         });
     }
     private static parseInt(value: string | undefined, defaultValue: number): number{
-        if(value===undefined || value===''){
+        if(value===undefined || value===""){
             return defaultValue;
         }
         const parsed=Number(value);

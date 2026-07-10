@@ -1,11 +1,11 @@
-import {MiddlewareHandler} from 'hono';
-import {AuthenticationException} from '../../domain/exception/AuthenticationException.js';
+import {MiddlewareHandler} from "hono";
+import {AuthenticationException} from "../../domain/exception/AuthenticationException.js";
 export class ApiTokenAuthenticationMiddleware{
     createMiddleware(expectedToken: string): MiddlewareHandler{
         return async (c, next)=>{
-            const token=c.req.header('X-API-Token');
+            const token=c.req.header("X-API-Token");
             if(token!==expectedToken){
-                throw new AuthenticationException('Missing or invalid X-API-Token header.');
+                throw new AuthenticationException("Missing or invalid X-API-Token header.");
             }
             await next();
         };

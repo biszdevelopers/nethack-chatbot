@@ -1,12 +1,12 @@
-import {describe, expect, it} from 'vitest';
-import {NethackChatbot} from '../../src/library/NethackChatbot.js';
-import {ChatUseCase} from '../../src/application/usecase/ChatUseCase.js';
-import {PromptRepository} from '../../src/domain/port/PromptRepository.js';
-import {ChatModelClient} from '../../src/domain/port/ChatModelClient.js';
-import {RateLimiter} from '../../src/domain/port/RateLimiter.js';
-import {ChatMessage} from '../../src/domain/model/ChatMessage.js';
-import {PromptType, createPromptType} from '../../src/domain/model/PromptType.js';
-import {ValidationException} from '../../src/domain/exception/ValidationException.js';
+import {describe, expect, it} from "vitest";
+import {NethackChatbot} from "../../src/library/NethackChatbot.js";
+import {ChatUseCase} from "../../src/application/usecase/ChatUseCase.js";
+import {PromptRepository} from "../../src/domain/port/PromptRepository.js";
+import {ChatModelClient} from "../../src/domain/port/ChatModelClient.js";
+import {RateLimiter} from "../../src/domain/port/RateLimiter.js";
+import {ChatMessage} from "../../src/domain/model/ChatMessage.js";
+import {PromptType, createPromptType} from "../../src/domain/model/PromptType.js";
+import {ValidationException} from "../../src/domain/exception/ValidationException.js";
 class InMemoryPromptRepository implements PromptRepository{
     private readonly _prompts: Map<PromptType, string>;
     constructor(prompts: Record<string, string>){
@@ -18,7 +18,7 @@ class InMemoryPromptRepository implements PromptRepository{
     findByType(type: PromptType): string{
         const prompt=this._prompts.get(type);
         if(prompt===undefined){
-            throw new Error('Prompt not found: '+type);
+            throw new Error("Prompt not found: "+type);
         }
         return prompt;
     }
@@ -62,70 +62,70 @@ class CountingRateLimiter implements RateLimiter{
         return this._consumedUserIds;
     }
 }
-describe('NethackChatbot', ()=>{
-    it('returns a reply from chat', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('Hello, adventurer!');
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+describe("NethackChatbot", ()=>{
+    it("returns a reply from chat", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("Hello, adventurer!");
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
-        const response=await chatbot.chat({userId: 'user-1', message: 'hi'}, 'nethack');
-        expect(response.reply).toBe('Hello, adventurer!');
-        expect(rateLimiter.consumedUserIds).toEqual(['user-1']);
+        const response=await chatbot.chat({userId: "user-1", message: "hi"}, "nethack");
+        expect(response.reply).toBe("Hello, adventurer!");
+        expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it('throws ValidationException when userId is empty', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('');
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+    it("throws ValidationException when userId is empty", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("");
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
-        await expect(chatbot.chat({userId: '', message: 'hi'}, 'nethack')).rejects.toThrow(ValidationException);
+        await expect(chatbot.chat({userId: "", message: "hi"}, "nethack")).rejects.toThrow(ValidationException);
     });
-    it('throws ValidationException when message is empty', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('');
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+    it("throws ValidationException when message is empty", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("");
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
-        await expect(chatbot.chat({userId: 'user-1', message: ''}, 'nethack')).rejects.toThrow(ValidationException);
+        await expect(chatbot.chat({userId: "user-1", message: ""}, "nethack")).rejects.toThrow(ValidationException);
     });
-    it('throws ValidationException when fields contain only whitespace', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('');
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+    it("throws ValidationException when fields contain only whitespace", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("");
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
-        await expect(chatbot.chat({userId: '   ', message: 'hi'}, 'nethack')).rejects.toThrow(ValidationException);
-        await expect(chatbot.chat({userId: 'user-1', message: '   '}, 'nethack')).rejects.toThrow(ValidationException);
+        await expect(chatbot.chat({userId: "   ", message: "hi"}, "nethack")).rejects.toThrow(ValidationException);
+        await expect(chatbot.chat({userId: "user-1", message: "   "}, "nethack")).rejects.toThrow(ValidationException);
     });
-    it('streams tokens from chatStream', async ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('', ['Hello', ', ', 'world']);
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+    it("streams tokens from chatStream", async ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("", ["Hello", ", ", "world"]);
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
         const tokens: string[]=[];
-        for await(const token of chatbot.chatStream({userId: 'user-1', message: 'hi'}, 'nethack')){
+        for await(const token of chatbot.chatStream({userId: "user-1", message: "hi"}, "nethack")){
             tokens.push(token);
         }
-        expect(tokens).toEqual(['Hello', ', ', 'world']);
-        expect(rateLimiter.consumedUserIds).toEqual(['user-1']);
+        expect(tokens).toEqual(["Hello", ", ", "world"]);
+        expect(rateLimiter.consumedUserIds).toEqual(["user-1"]);
     });
-    it('throws ValidationException when chatStream request is invalid', ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'You are a NetHack assistant.'});
-        const chatModelClient=new FixedReplyChatModelClient('', ['token']);
-        const rateLimiter=new CountingRateLimiter(['user-1']);
+    it("throws ValidationException when chatStream request is invalid", ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "You are a NetHack assistant."});
+        const chatModelClient=new FixedReplyChatModelClient("", ["token"]);
+        const rateLimiter=new CountingRateLimiter(["user-1"]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
-        expect(()=>chatbot.chatStream({userId: '', message: 'hi'}, 'nethack')).toThrow(ValidationException);
+        expect(()=>chatbot.chatStream({userId: "", message: "hi"}, "nethack")).toThrow(ValidationException);
     });
-    it('lists all prompt types', ()=>{
-        const promptRepository=new InMemoryPromptRepository({nethack: 'NetHack prompt', spoilers: 'Spoiler prompt'});
-        const chatModelClient=new FixedReplyChatModelClient('');
+    it("lists all prompt types", ()=>{
+        const promptRepository=new InMemoryPromptRepository({nethack: "NetHack prompt", spoilers: "Spoiler prompt"});
+        const chatModelClient=new FixedReplyChatModelClient("");
         const rateLimiter=new CountingRateLimiter([]);
         const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
         const chatbot=new NethackChatbot(chatUseCase);
         const promptTypes: readonly string[]=chatbot.listPrompts();
-        expect(promptTypes).toEqual([createPromptType('nethack'), createPromptType('spoilers')]);
+        expect(promptTypes).toEqual([createPromptType("nethack"), createPromptType("spoilers")]);
     });
 });

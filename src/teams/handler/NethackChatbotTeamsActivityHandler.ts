@@ -1,9 +1,9 @@
-import {TeamsActivityHandler} from './TeamsActivityHandler.js';
-import {TeamsActivity} from '../model/TeamsActivity.js';
-import {TeamsActivityResponse} from '../model/TeamsActivityResponse.js';
-import {ChatUseCase} from '../../application/usecase/ChatUseCase.js';
-import {ChatRequestDto} from '../../application/dto/ChatRequestDto.js';
-import {createPromptType} from '../../domain/model/PromptType.js';
+import {TeamsActivityHandler} from "./TeamsActivityHandler.js";
+import {TeamsActivity} from "../model/TeamsActivity.js";
+import {TeamsActivityResponse} from "../model/TeamsActivityResponse.js";
+import {ChatUseCase} from "../../application/usecase/ChatUseCase.js";
+import {ChatRequestDto} from "../../application/dto/ChatRequestDto.js";
+import {createPromptType} from "../../domain/model/PromptType.js";
 export class NethackChatbotTeamsActivityHandler extends TeamsActivityHandler{
     private readonly _chatUseCase: ChatUseCase;
     private readonly _defaultPromptType: string;
@@ -17,11 +17,11 @@ export class NethackChatbotTeamsActivityHandler extends TeamsActivityHandler{
         if(text===undefined){
             return TeamsActivityResponse.noContent();
         }
-        const userId=activity.from?.id ?? 'teams-user';
+        const userId=activity.from?.id ?? "teams-user";
         const requestDto=new ChatRequestDto({userId, message: text});
         const response=await this._chatUseCase.processMessage(requestDto, createPromptType(this._defaultPromptType));
         const replyActivity=new TeamsActivity({
-            type: 'message',
+            type: "message",
             text: response.reply,
             conversation: activity.conversation,
             from: activity.recipient,

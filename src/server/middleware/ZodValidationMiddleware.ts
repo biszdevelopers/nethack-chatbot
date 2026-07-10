@@ -1,7 +1,7 @@
-import {MiddlewareHandler} from 'hono';
-import {ZodSchema} from 'zod';
-import {ValidationException} from '../../domain/exception/ValidationException.js';
-declare module 'hono'{
+import {MiddlewareHandler} from "hono";
+import {ZodSchema} from "zod";
+import {ValidationException} from "../../domain/exception/ValidationException.js";
+declare module "hono"{
     interface ContextVariableMap{
         validatedBody: unknown;
     }
@@ -14,15 +14,15 @@ export class ZodValidationMiddleware{
                 body=await c.req.json();
             }
             catch{
-                throw new ValidationException('Invalid JSON body');
+                throw new ValidationException("Invalid JSON body");
             }
             const result=schema.safeParse(body);
             if(!result.success){
                 const firstIssue=result.error.issues[0];
-                const message=firstIssue===undefined ? 'Validation failed' : firstIssue.message;
+                const message=firstIssue===undefined ? "Validation failed" : firstIssue.message;
                 throw new ValidationException(message);
             }
-            c.set('validatedBody', result.data);
+            c.set("validatedBody", result.data);
             await next();
         };
     }

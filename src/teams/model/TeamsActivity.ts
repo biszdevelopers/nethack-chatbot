@@ -1,6 +1,6 @@
-import {TeamsChannelAccount} from './TeamsChannelAccount.js';
-import {TeamsConversationAccount} from './TeamsConversationAccount.js';
-import {ValidationException} from '../../domain/exception/ValidationException.js';
+import {TeamsChannelAccount} from "./TeamsChannelAccount.js";
+import {TeamsConversationAccount} from "./TeamsConversationAccount.js";
+import {ValidationException} from "../../domain/exception/ValidationException.js";
 export class TeamsActivity{
     private readonly _type: string;
     private readonly _id: string | undefined;
@@ -91,33 +91,33 @@ export class TeamsActivity{
     }
     static fromJson(json: unknown): TeamsActivity{
         if(!TeamsActivity.isRecord(json)){
-            throw new ValidationException('TeamsActivity JSON must be an object');
+            throw new ValidationException("TeamsActivity JSON must be an object");
         }
         const type=json.type;
-        if(typeof type!=='string'){
-            throw new ValidationException('TeamsActivity type must be a string');
+        if(typeof type!=="string"){
+            throw new ValidationException("TeamsActivity type must be a string");
         }
         return new TeamsActivity({
             type,
-            id: TeamsActivity.readOptionalString(json, 'id'),
-            timestamp: TeamsActivity.readOptionalString(json, 'timestamp'),
-            channelId: TeamsActivity.readOptionalString(json, 'channelId'),
+            id: TeamsActivity.readOptionalString(json, "id"),
+            timestamp: TeamsActivity.readOptionalString(json, "timestamp"),
+            channelId: TeamsActivity.readOptionalString(json, "channelId"),
             from: TeamsActivity.parseChannelAccount(json.from),
             conversation: TeamsActivity.parseConversationAccount(json.conversation),
             recipient: TeamsActivity.parseChannelAccount(json.recipient),
-            text: TeamsActivity.readOptionalString(json, 'text'),
+            text: TeamsActivity.readOptionalString(json, "text"),
             value: json.value,
         });
     }
     private static isRecord(value: unknown): value is Record<string, unknown>{
-        return typeof value==='object' && value!==null && !Array.isArray(value);
+        return typeof value==="object" && value!==null && !Array.isArray(value);
     }
     private static readOptionalString(record: Record<string, unknown>, key: string): string | undefined{
         const value=record[key];
         if(value===undefined){
             return undefined;
         }
-        if(typeof value!=='string'){
+        if(typeof value!=="string"){
             throw new ValidationException(`TeamsActivity ${key} must be a string`);
         }
         return value;
@@ -127,12 +127,12 @@ export class TeamsActivity{
             return undefined;
         }
         if(!TeamsActivity.isRecord(value)){
-            throw new ValidationException('TeamsActivity channel account must be an object');
+            throw new ValidationException("TeamsActivity channel account must be an object");
         }
         const id=value.id;
         const name=value.name;
-        if(typeof id!=='string' || typeof name!=='string'){
-            throw new ValidationException('TeamsActivity channel account id and name must be strings');
+        if(typeof id!=="string" || typeof name!=="string"){
+            throw new ValidationException("TeamsActivity channel account id and name must be strings");
         }
         return new TeamsChannelAccount({id, name});
     }
@@ -141,13 +141,13 @@ export class TeamsActivity{
             return undefined;
         }
         if(!TeamsActivity.isRecord(value)){
-            throw new ValidationException('TeamsActivity conversation account must be an object');
+            throw new ValidationException("TeamsActivity conversation account must be an object");
         }
         const id=value.id;
         const name=value.name;
         const isGroup=value.isGroup;
-        if(typeof id!=='string' || typeof name!=='string' || typeof isGroup!=='boolean'){
-            throw new ValidationException('TeamsActivity conversation account id and name must be strings and isGroup must be a boolean');
+        if(typeof id!=="string" || typeof name!=="string" || typeof isGroup!=="boolean"){
+            throw new ValidationException("TeamsActivity conversation account id and name must be strings and isGroup must be a boolean");
         }
         return new TeamsConversationAccount({id, name, isGroup});
     }

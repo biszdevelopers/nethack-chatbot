@@ -1,10 +1,10 @@
 export function parseStreamChunk(line: string): string | null{
     const trimmed=line.trim();
-    if(!trimmed.startsWith('data: ')){
+    if(!trimmed.startsWith("data: ")){
         return null;
     }
     const data=trimmed.slice(6);
-    if(data==='[DONE]'){
+    if(data==="[DONE]"){
         return null;
     }
     try{

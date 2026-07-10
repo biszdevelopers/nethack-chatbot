@@ -1,5 +1,5 @@
-import {ErrorHandler} from 'hono';
-import {ChatbotException} from '../../domain/exception/ChatbotException.js';
+import {ErrorHandler} from "hono";
+import {ChatbotException} from "../../domain/exception/ChatbotException.js";
 export class GlobalErrorHandlingMiddleware{
     createMiddleware(): ErrorHandler{
         return (err, _c)=>{
@@ -12,7 +12,7 @@ export class GlobalErrorHandlingMiddleware{
                 message: err.message,
             }), {
                 status,
-                headers: {'Content-Type': 'application/json'},
+                headers: {"Content-Type": "application/json"},
             });
         };
     }
@@ -24,13 +24,13 @@ export class GlobalErrorHandlingMiddleware{
     }
     private resolveReasonPhrase(status: number): string{
         const phrases: Record<number, string>={
-            400: 'Bad Request',
-            401: 'Unauthorized',
-            403: 'Forbidden',
-            404: 'Not Found',
-            429: 'Too Many Requests',
-            500: 'Internal Server Error',
+            400: "Bad Request",
+            401: "Unauthorized",
+            403: "Forbidden",
+            404: "Not Found",
+            429: "Too Many Requests",
+            500: "Internal Server Error",
         };
-        return phrases[status] ?? 'Internal Server Error';
+        return phrases[status] ?? "Internal Server Error";
     }
 }
