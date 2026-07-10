@@ -1,4 +1,4 @@
-import {MiddlewareHandler, ContextVariableMap} from 'hono';
+import {MiddlewareHandler} from 'hono';
 import {ZodSchema} from 'zod';
 import {ValidationException} from '../../domain/exception/ValidationException.js';
 declare module 'hono'{

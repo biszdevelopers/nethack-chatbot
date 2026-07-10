@@ -35,10 +35,10 @@ class FixedReplyChatModelClient implements ChatModelClient{
         this._reply=reply;
         this._streamTokens=streamTokens;
     }
-    async complete(messages: readonly ChatMessage[]): Promise<string>{
+    async complete(_messages: readonly ChatMessage[]): Promise<string>{
         return this._reply;
     }
-    completeStream(messages: readonly ChatMessage[]): AsyncIterable<string>{
+    completeStream(_messages: readonly ChatMessage[]): AsyncIterable<string>{
         const tokens=this._streamTokens;
         return {
             async *[Symbol.asyncIterator](): AsyncIterator<string>{

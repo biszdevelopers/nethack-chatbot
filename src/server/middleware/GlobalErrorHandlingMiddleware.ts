@@ -2,7 +2,7 @@ import {ErrorHandler} from 'hono';
 import {ChatbotException} from '../../domain/exception/ChatbotException.js';
 export class GlobalErrorHandlingMiddleware{
     createMiddleware(): ErrorHandler{
-        return (err, c)=>{
+        return (err, _c)=>{
             const status=this.resolveStatus(err);
             const reasonPhrase=this.resolveReasonPhrase(status);
             return new Response(JSON.stringify({

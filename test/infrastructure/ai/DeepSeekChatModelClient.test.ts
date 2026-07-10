@@ -1,6 +1,5 @@
 import {describe, expect, it, vi, beforeEach, afterEach} from 'vitest';
 import {DeepSeekChatModelClient} from '../../../src/infrastructure/ai/DeepSeekChatModelClient.js';
-import {AiConfiguration} from '../../../src/config/AiConfiguration.js';
 import {ChatMessage} from '../../../src/domain/model/ChatMessage.js';
 import {ChatRoleValues} from '../../../src/domain/model/ChatRole.js';
 describe('DeepSeekChatModelClient', ()=>{

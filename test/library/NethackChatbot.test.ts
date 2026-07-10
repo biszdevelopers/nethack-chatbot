@@ -1,8 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {NethackChatbot} from '../../src/library/NethackChatbot.js';
 import {ChatUseCase} from '../../src/application/usecase/ChatUseCase.js';
-import {ChatResponseDto} from '../../src/application/dto/ChatResponseDto.js';
-import {PromptListResponseDto} from '../../src/application/dto/PromptListResponseDto.js';
 import {PromptRepository} from '../../src/domain/port/PromptRepository.js';
 import {ChatModelClient} from '../../src/domain/port/ChatModelClient.js';
 import {RateLimiter} from '../../src/domain/port/RateLimiter.js';
@@ -35,10 +33,10 @@ class FixedReplyChatModelClient implements ChatModelClient{
         this._reply=reply;
         this._streamTokens=streamTokens;
     }
-    async complete(messages: readonly ChatMessage[]): Promise<string>{
+    async complete(_messages: readonly ChatMessage[]): Promise<string>{
         return this._reply;
     }
-    completeStream(messages: readonly ChatMessage[]): AsyncIterable<string>{
+    completeStream(_messages: readonly ChatMessage[]): AsyncIterable<string>{
         const tokens=this._streamTokens;
         return {
             async *[Symbol.asyncIterator](): AsyncIterator<string>{

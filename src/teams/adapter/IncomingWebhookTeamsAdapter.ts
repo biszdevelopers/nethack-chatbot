@@ -19,7 +19,8 @@ export class IncomingWebhookTeamsAdapter{
                     body: JSON.stringify(response.activity),
                 });
             }
-            catch{
+            catch(error){
+                void error;
             }
         }
         return response;

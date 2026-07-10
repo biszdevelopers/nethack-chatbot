@@ -100,9 +100,8 @@ describe('BotFrameworkTeamsAdapter', ()=>{
         restoreFetchMock();
     });
     it('returns 401 for invalid token signature', async ()=>{
-        const {privateKey}=await generateJwks();
+        const {jwks}=await generateJwks();
         const {privateKey: otherPrivateKey}=await generateJwks();
-        const jwks=await (await generateJwks()).jwks;
         await setupFetchMock(jwks);
         const token=await createToken({iss: botFrameworkIssuer, aud: appId}, otherPrivateKey);
         const adapter=new BotFrameworkTeamsAdapter(new EchoTeamsActivityHandler(), appId);

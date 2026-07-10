@@ -2,16 +2,16 @@ import {TeamsActivity} from '../model/TeamsActivity.js';
 import {TeamsActivityResponse} from '../model/TeamsActivityResponse.js';
 import {TeamsActivityTypes} from '../model/TeamsActivityTypes.js';
 export abstract class TeamsActivityHandler{
-    onMessage(activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
+    onMessage(_activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
         return TeamsActivityResponse.noContent();
     }
-    onInvoke(activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
+    onInvoke(_activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
         return TeamsActivityResponse.noContent();
     }
-    onConversationUpdate(activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
+    onConversationUpdate(_activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
         return TeamsActivityResponse.noContent();
     }
-    onTyping(activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
+    onTyping(_activity: TeamsActivity): Promise<TeamsActivityResponse> | TeamsActivityResponse{
         return TeamsActivityResponse.noContent();
     }
     async dispatch(activity: TeamsActivity): Promise<TeamsActivityResponse>{
