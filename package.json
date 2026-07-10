@@ -9,7 +9,8 @@
         "build": "rimraf dist && rolldown -c && dts-bundle-generator --no-check --out-file dist/index.d.ts src/index.ts",
         "test": "vitest run",
         "typecheck": "tsc --noEmit",
-        "lint": "eslint src test"
+        "lint": "eslint src test",
+        "demo": "bun run serve-demo.js"
     },
     "dependencies": {
         "hono": "^4.12.28",

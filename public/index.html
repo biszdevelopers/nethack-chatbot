@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>NetHack Chatbot &mdash; Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Material+Icons&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="app-bar">
+        <span class="material-icons">chat</span>
+        <h1>NetHack Chatbot</h1>
+    </header>
+
+    <div class="config-card">
+        <div class="config-row">
+            <form style="display:contents">
+                <div class="field">
+                    <label for="token">API Token</label>
+                    <input type="password" id="token" placeholder="Your CHAT_API_TOKEN" autocomplete="off">
+                </div>
+            </form>
+            <div class="field">
+                <label for="promptType">Prompt</label>
+                <select id="promptType">
+                    <option value="">&mdash; loading &mdash;</option>
+                </select>
+            </div>
+            <span class="status-badge" id="statusBadge">Connected</span>
+        </div>
+    </div>
+
+    <div class="chat-container" id="chatContainer"></div>
+
+    <div class="input-area">
+        <div class="input-row">
+            <div class="field">
+                <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off" disabled>
+            </div>
+            <button class="send-btn" id="sendBtn" disabled aria-label="Send">
+                <span class="material-icons">send</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

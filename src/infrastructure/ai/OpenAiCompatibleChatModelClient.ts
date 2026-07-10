@@ -21,8 +21,11 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
             body: JSON.stringify(requestBody),
         });
         const completion=(await response.json()) as OpenAiChatCompletionResponse;
+        if(completion.choices===undefined||completion.choices===null){
+            return FALLBACK_RESPONSE;
+        }
         const firstChoice=completion.choices[0];
-        if(firstChoice===undefined || firstChoice.message===undefined){
+        if(firstChoice===undefined||firstChoice.message===undefined){
             return FALLBACK_RESPONSE;
         }
         return (firstChoice.message.content!==undefined&&firstChoice.message.content!==null?firstChoice.message.content:FALLBACK_RESPONSE);
