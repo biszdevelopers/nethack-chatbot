@@ -25,7 +25,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
         if(firstChoice===undefined || firstChoice.message===undefined){
             return FALLBACK_RESPONSE;
         }
-        return firstChoice.message.content ?? FALLBACK_RESPONSE;
+        return (firstChoice.message.content!==undefined&&firstChoice.message.content!==null?firstChoice.message.content:FALLBACK_RESPONSE);
     }
     async *completeStream(messages: readonly ChatMessage[]): AsyncIterable<string>{
         const requestBody=this.buildRequestBody(messages, true);
@@ -53,7 +53,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
                 }
                 buffer+=decoder.decode(value, {stream: true});
                 const lines=buffer.split("\n");
-                buffer=lines.pop() ?? "";
+                buffer=(function(__v){return __v!==undefined&&__v!==null?__v:"";})(lines.pop());
                 for(const line of lines){
                     const token=parseStreamChunk(line);
                     if(token!==null){

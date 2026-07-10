@@ -11,7 +11,7 @@ const rateLimiter=new TokenBucketRateLimiter(configuration.rateLimitConfiguratio
 const chatModelClient=new DeepSeekChatModelClient(configuration.aiConfiguration);
 const chatUseCase=new ChatUseCase(promptRepository, chatModelClient, rateLimiter);
 const server=new HonoChatServer(chatUseCase, configuration.apiToken);
-const port=parseInt(process.env.PORT ?? "3000");
+const port=parseInt((process.env.PORT!==undefined&&process.env.PORT!==null?process.env.PORT:"3000"));
 console.log(`Starting NetHack chatbot server on port ${port}...`);
 const httpServer=Bun.serve({
     fetch: server.fetch.bind(server),

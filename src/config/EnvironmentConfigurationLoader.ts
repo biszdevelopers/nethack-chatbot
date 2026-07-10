@@ -5,12 +5,12 @@ export class EnvironmentConfigurationLoader{
     static load(processEnv: NodeJS.ProcessEnv): ChatbotConfiguration{
         return new ChatbotConfiguration({
             aiConfiguration: new AiConfiguration({
-                apiKey: processEnv.OPENAI_API_KEY ?? "",
-                model: processEnv.OPENAI_MODEL ?? "deepseek-v4-flash",
-                baseUrl: processEnv.OPENAI_URL ?? "https://api.deepseek.com",
+                apiKey: (processEnv.OPENAI_API_KEY!==undefined&&processEnv.OPENAI_API_KEY!==null?processEnv.OPENAI_API_KEY:""),
+                model: (processEnv.OPENAI_MODEL!==undefined&&processEnv.OPENAI_MODEL!==null?processEnv.OPENAI_MODEL:"deepseek-v4-flash"),
+                baseUrl: (processEnv.OPENAI_URL!==undefined&&processEnv.OPENAI_URL!==null?processEnv.OPENAI_URL:"https://api.deepseek.com"),
             }),
             rateLimitConfiguration: RateLimitConfiguration.fromEnvironment(processEnv),
-            apiToken: processEnv.CHAT_API_TOKEN ?? "",
+            apiToken: (processEnv.CHAT_API_TOKEN!==undefined&&processEnv.CHAT_API_TOKEN!==null?processEnv.CHAT_API_TOKEN:""),
         });
     }
 }

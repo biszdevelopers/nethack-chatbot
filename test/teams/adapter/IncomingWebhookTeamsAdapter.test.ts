@@ -56,7 +56,7 @@ describe("IncomingWebhookTeamsAdapter", function() {
         const adapter=new IncomingWebhookTeamsAdapter(new EchoTeamsActivityHandler(), "https://example.com/webhook");
         await adapter.handleWebhook("hello");
         expect(capturedUrl).toBe("https://example.com/webhook");
-        expect(JSON.parse(capturedBody ?? "{}")).toEqual({type: "message", text: "echo:hello"});
+        expect(JSON.parse((capturedBody!==undefined&&capturedBody!==null?capturedBody:"{}"))).toEqual({type: "message", text: "echo:hello"});
         restoreFetchMock();
     });
     it("does not throw when reply webhook fails", async function() {

@@ -13,7 +13,7 @@ export function parseStreamChunk(line: string): string | null{
         if(delta===undefined){
             return null;
         }
-        return delta.content ?? null;
+        return (delta.content!==undefined&&delta.content!==null?delta.content:null);
     } catch{
         return null;
     }

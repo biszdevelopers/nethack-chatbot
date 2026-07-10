@@ -14,7 +14,7 @@ class StaticPromptRepository implements PromptRepository{
         this._prompts=prompts;
     }
     findByType(type: PromptType): string{
-        return this._prompts[type] ?? "";
+        return (this._prompts[type]!==undefined&&this._prompts[type]!==null?this._prompts[type]:"");
     }
     findAllTypes(): readonly PromptType[]{
         return Object.keys(this._prompts).map(createPromptType);

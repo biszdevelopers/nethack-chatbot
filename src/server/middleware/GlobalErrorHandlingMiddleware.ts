@@ -31,6 +31,6 @@ export class GlobalErrorHandlingMiddleware{
             429: "Too Many Requests",
             500: "Internal Server Error",
         };
-        return phrases[status] ?? "Internal Server Error";
+        return (phrases[status]!==undefined&&phrases[status]!==null?phrases[status]:"Internal Server Error");
     }
 }
