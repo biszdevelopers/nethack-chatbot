@@ -7,9 +7,9 @@ export default defineConfig([
         output: {
             dir: "dist",
             entryFileNames: "index.mjs",
-            format: "esm"
+            format: "esm",
+            minify:true,
         },
-        minify:true,
     },
     {
         input: "src/index.ts",
@@ -17,8 +17,8 @@ export default defineConfig([
         output: {
             dir: "dist",
             entryFileNames: "index.cjs",
-            format: "cjs"
+            format: "cjs",
+            minify:true,
         },
-        minify:true,
     }
 ]);
