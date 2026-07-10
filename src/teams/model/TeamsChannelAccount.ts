@@ -11,4 +11,10 @@ export class TeamsChannelAccount{
     get name(): string{
         return this._name;
     }
+    toJSON(): {id: string; name: string}{
+        return {
+            id: this._id,
+            name: this._name,
+        };
+    }
 }

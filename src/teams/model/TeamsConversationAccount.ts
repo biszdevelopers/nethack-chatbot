@@ -16,4 +16,11 @@ export class TeamsConversationAccount{
     get isGroup(): boolean{
         return this._isGroup;
     }
+    toJSON(): {id: string; name: string; isGroup: boolean}{
+        return {
+            id: this._id,
+            name: this._name,
+            isGroup: this._isGroup,
+        };
+    }
 }

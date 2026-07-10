@@ -59,6 +59,36 @@ export class TeamsActivity{
     get value(): unknown | undefined{
         return this._value;
     }
+    toJSON(): Record<string, unknown>{
+        const result: Record<string, unknown>={
+            type: this._type,
+        };
+        if(this._id!==undefined){
+            result.id=this._id;
+        }
+        if(this._timestamp!==undefined){
+            result.timestamp=this._timestamp;
+        }
+        if(this._channelId!==undefined){
+            result.channelId=this._channelId;
+        }
+        if(this._from!==undefined){
+            result.from=this._from.toJSON();
+        }
+        if(this._conversation!==undefined){
+            result.conversation=this._conversation.toJSON();
+        }
+        if(this._recipient!==undefined){
+            result.recipient=this._recipient.toJSON();
+        }
+        if(this._text!==undefined){
+            result.text=this._text;
+        }
+        if(this._value!==undefined){
+            result.value=this._value;
+        }
+        return result;
+    }
     static fromJson(json: unknown): TeamsActivity{
         if(!TeamsActivity.isRecord(json)){
             throw new ValidationException('TeamsActivity JSON must be an object');
