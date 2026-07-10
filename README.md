@@ -38,8 +38,12 @@ curl -H "X-API-Token: $CHAT_API_TOKEN" http://localhost:3000/api/prompts
 
 ## Programmatic Use (Three Lines)
 
+```bash
+bun run build   # produce dist/index.mjs
+```
+
 ```typescript
-import {NethackChatbotBuilder, AiConfiguration} from "nethack-chatbot";
+import {NethackChatbotBuilder, AiConfiguration} from "./dist/index.mjs";
 const bot=await NethackChatbotBuilder.create()
     .withAiConfiguration(new AiConfiguration({apiKey, model, baseUrl}))
     .withSystemPrompt("You are a helpful assistant.").build();
