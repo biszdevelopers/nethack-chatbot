@@ -9,7 +9,7 @@ describe("EnvironmentConfigurationLoader", function() {
         expect(configuration.rateLimitConfiguration.capacity).toBe(10);
         expect(configuration.rateLimitConfiguration.refillTokens).toBe(10);
         expect(configuration.rateLimitConfiguration.refillSeconds).toBe(60);
-        expect(configuration.apiToken).toBe("");
+        expect(configuration.apiTokens).toEqual([]);
     });
     it("loads values from environment", function() {
         const configuration=EnvironmentConfigurationLoader.load({
@@ -27,7 +27,7 @@ describe("EnvironmentConfigurationLoader", function() {
         expect(configuration.rateLimitConfiguration.capacity).toBe(20);
         expect(configuration.rateLimitConfiguration.refillTokens).toBe(5);
         expect(configuration.rateLimitConfiguration.refillSeconds).toBe(30);
-        expect(configuration.apiToken).toBe("token");
+        expect(configuration.apiTokens).toEqual(["token"]);
     });
     it("falls back to defaults for invalid numeric values", function() {
         const configuration=EnvironmentConfigurationLoader.load({
