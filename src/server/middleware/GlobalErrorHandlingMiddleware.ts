@@ -7,11 +7,11 @@ export class GlobalErrorHandlingMiddleware{
             const reasonPhrase=this.resolveReasonPhrase(status);
             return new Response(JSON.stringify({
                 timestamp: new Date().toISOString(),
-                status,
+                status:status,
                 error: reasonPhrase,
                 message: err.message,
             }), {
-                status,
+                status:status,
                 headers: {"Content-Type": "application/json"},
             });
         }).bind(this);

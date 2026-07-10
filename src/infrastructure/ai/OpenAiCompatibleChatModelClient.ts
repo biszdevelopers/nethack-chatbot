@@ -77,7 +77,7 @@ export class OpenAiCompatibleChatModelClient implements ChatModelClient{
             model: this._configuration.model,
             messages: messages.map(function(message) { return message.toOpenAiMessage(); }),
             temperature: 0.7,
-            stream,
+            stream:stream,
             thinking: {type: "disabled"},
         };
     }

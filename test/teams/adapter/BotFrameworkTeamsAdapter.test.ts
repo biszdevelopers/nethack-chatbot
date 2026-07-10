@@ -39,7 +39,7 @@ async function generateJwks(): Promise<{privateKey: CryptoKey; jwks: {keys: JWK[
     jwk.kid="test-key-id";
     jwk.use="sig";
     jwk.alg="RS256";
-    return {privateKey, jwks: {keys: [jwk]}};
+    return {privateKey:privateKey, jwks: {keys: [jwk]}};
 }
 async function createToken(payload: JWTPayload, privateKey: CryptoKey): Promise<string>{
     return await new SignJWT(payload)
@@ -55,7 +55,7 @@ function createRequest(body: unknown, token?: string): Request{
     }
     return new Request("http://localhost/api/teams/botframework", {
         method: "POST",
-        headers,
+        headers:headers,
         body: JSON.stringify(body),
     });
 }

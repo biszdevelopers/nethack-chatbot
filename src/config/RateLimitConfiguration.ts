@@ -19,9 +19,9 @@ export class RateLimitConfiguration{
         const refillTokens=this.parseInt(env.RATE_LIMIT_REFILL_TOKENS, 10);
         const refillSeconds=this.parseInt(env.RATE_LIMIT_REFILL_SECONDS, 60);
         return new RateLimitConfiguration({
-            capacity,
-            refillTokens,
-            refillSeconds,
+            capacity:capacity,
+            refillTokens:refillTokens,
+            refillSeconds:refillSeconds,
         });
     }
     private static parseInt(value: string | undefined, defaultValue: number): number{

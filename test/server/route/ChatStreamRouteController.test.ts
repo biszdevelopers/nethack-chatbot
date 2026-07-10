@@ -50,7 +50,7 @@ function createStreamRequest(body: Record<string, string>, token?: string): Requ
     }
     return new Request("http://localhost/api/chat/nethack/stream", {
         method: "POST",
-        headers,
+        headers:headers,
         body: JSON.stringify(body),
     });
 }

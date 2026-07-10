@@ -48,7 +48,7 @@ function createChatRequest(body: Record<string, string>, token?: string): Reques
     }
     return new Request("http://localhost/api/chat/nethack", {
         method: "POST",
-        headers,
+        headers:headers,
         body: JSON.stringify(body),
     });
 }

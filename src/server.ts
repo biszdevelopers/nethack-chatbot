@@ -15,7 +15,7 @@ const port=parseInt((process.env.PORT!==undefined&&process.env.PORT!==null?proce
 console.log(`Starting NetHack chatbot server on port ${port}...`);
 const httpServer=Bun.serve({
     fetch: server.fetch.bind(server),
-    port,
+    port:port,
 });
 console.log(`NetHack chatbot server listening on http://localhost:${httpServer.port}`);
 function shutdown(): void{

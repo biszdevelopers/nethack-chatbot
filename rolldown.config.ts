@@ -3,7 +3,7 @@ const external=["hono", "zod", "fs/promises", "path"];
 export default defineConfig([
     {
         input: "src/index.ts",
-        external,
+        external:external,
         output: {
             dir: "dist",
             entryFileNames: "index.mjs",
@@ -12,7 +12,7 @@ export default defineConfig([
     },
     {
         input: "src/index.ts",
-        external,
+        external:external,
         output: {
             dir: "dist",
             entryFileNames: "index.cjs",

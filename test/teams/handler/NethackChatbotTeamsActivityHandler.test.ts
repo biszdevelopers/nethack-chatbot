@@ -45,7 +45,7 @@ function createChatUseCase(reply: string): ChatUseCase{
 function createMessageActivity(text: string): TeamsActivity{
     return new TeamsActivity({
         type: "message",
-        text,
+        text:text,
         from: new TeamsChannelAccount({id: "user-1", name: "User One"}),
         conversation: new TeamsConversationAccount({id: "conversation-1", name: "Conversation One", isGroup: false}),
         recipient: new TeamsChannelAccount({id: "bot-1", name: "NetHack Bot"}),

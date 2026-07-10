@@ -98,7 +98,7 @@ export class TeamsActivity{
             throw new ValidationException("TeamsActivity type must be a string");
         }
         return new TeamsActivity({
-            type,
+            type:type,
             id: TeamsActivity.readOptionalString(json, "id"),
             timestamp: TeamsActivity.readOptionalString(json, "timestamp"),
             channelId: TeamsActivity.readOptionalString(json, "channelId"),
@@ -134,7 +134,7 @@ export class TeamsActivity{
         if(typeof id!=="string" || typeof name!=="string"){
             throw new ValidationException("TeamsActivity channel account id and name must be strings");
         }
-        return new TeamsChannelAccount({id, name});
+        return new TeamsChannelAccount({id:id, name:name});
     }
     private static parseConversationAccount(value: unknown): TeamsConversationAccount | undefined{
         if(value===undefined || value===null){
@@ -149,6 +149,6 @@ export class TeamsActivity{
         if(typeof id!=="string" || typeof name!=="string" || typeof isGroup!=="boolean"){
             throw new ValidationException("TeamsActivity conversation account id and name must be strings and isGroup must be a boolean");
         }
-        return new TeamsConversationAccount({id, name, isGroup});
+        return new TeamsConversationAccount({id:id, name:name, isGroup:isGroup});
     }
 }

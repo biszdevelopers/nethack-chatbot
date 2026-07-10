@@ -30,7 +30,7 @@ class RecordingTeamsActivityHandler extends TeamsActivityHandler{
     }
 }
 function createActivity(type: string): TeamsActivity{
-    return new TeamsActivity({type, text: type});
+    return new TeamsActivity({type:type, text: type});
 }
 describe("TeamsActivityHandler", function() {
     it("dispatches message activities to onMessage", async function() {
