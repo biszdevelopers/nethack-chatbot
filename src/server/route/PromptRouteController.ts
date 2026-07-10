@@ -4,7 +4,7 @@ export class PromptRouteController{
     registerRoutes(app: Hono, chatUseCase: ChatUseCase): void{
         app.get("/api/prompts", function(c) {
             const response=chatUseCase.listPromptTypes();
-            return c.json([...response.promptTypes]);
+            return c.json(response.promptTypes.slice());
         });
     }
 }
